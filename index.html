@@ -836,6 +836,198 @@ const U4_EXTRA = {
  ]
 };
 
+const BANK_V = 2;
+Object.assign(UNIT_NAMES, {5:"Did You Hurt Yourself?", 6:"Take My Advice"});
+const NEW_SECTIONS_2 = [
+ {since:2,unit:4,name:"Demonstratives, Imperatives & a / an",short:"this / that / a / an",rule:"this / these = near · that / those = far · Imperatives = base verb (Buy it! Don't touch!) · a + consonant sound · an + vowel sound",questions:[
+  {tag:"Demonstratives · far",text:"Look at ___ shoes over there! They're on sale.",opts:["this","these","that","those"],a:3,
+   rule:"**Over there** = far, and **shoes** is plural → **those**.",
+   h:"Are the shoes near or far? One or many? 👟",h2:"Near: **this** (one), **these** (many) · Far: **that** (one), **those** (many)."},
+  {tag:"Demonstratives · near",text:"(She is holding the headphones.)\n“___ are the best headphones on the market!”",opts:["This","That","These","Those"],a:2,
+   rule:"She is holding them = near, and **headphones** is plural → **These**.",
+   h:"She is holding them, so they are near. 🎧 Are they one thing or many?",h2:"Near + plural → **these**. Example: **These** cookies are delicious!"},
+  {type:"fix",tag:"Imperatives",text:"Find the mistake in this advertising slogan.",opts:["Cleans","your teeth","with Sparkle","for the brightest smile!"],a:0,fix:"Clean",
+   rule:"An imperative starts with the **base verb**: **Clean** your teeth with Sparkle!",
+   h:"Imperatives (commands) start with a verb. Which form of the verb? 🪥",h2:"Imperative = **base verb**, no subject, no -s: **Buy** it! **Try** it! Negative: **Don't** + verb."},
+  {tag:"a / an",text:"It's ___ amazing tablet. It's light and very fast.",opts:["a","an","the","—"],a:1,
+   rule:"**amazing** begins with a vowel sound → **an**.",
+   h:"Look at the first sound of the next word: **a**mazing. 🔤",h2:"**a** + consonant sound (a phone) · **an** + vowel sound (an apple, an amazing tablet)."},
+  {tag:"Negative imperative",text:"Is this sentence correct?\n“Please don't touch the paintings.”",opts:TF,a:0,
+   rule:"Correct! Negative imperative = **Don't + base verb**. **Please** makes it polite.",
+   h:"Check: **don't** + **touch** (base verb). ✅",h2:"Negative imperative: **Don't + base verb**. Example: **Don't run** in the corridor."}
+ ]},
+ {since:2,unit:4,name:"Possessives, Whose, One / Ones, Too / Enough",short:"mine / whose / too",rule:"my, your, his… + noun · mine, yours, his… alone · Whose…? = who owns it · one / ones replace a noun · too + adjective = more than needed · adjective + enough = the right amount",questions:[
+  {tag:"Possessive pronouns",text:"A: Which socks are ___?\nB: The black ones.",opts:["your","yours","you","your's"],a:1,
+   rule:"There is no noun after the gap → possessive pronoun **yours**.",
+   h:"Is there a noun after the gap? 🧦",h2:"With a noun → **your** socks · Alone → **yours**. Example: This pen is **mine**."},
+  {tag:"Whose…?",text:"___ backpack is this? Is it Ali's?",opts:["Who","Whose","Who's","Which"],a:1,
+   rule:"We ask about the **owner** → **Whose** backpack is this?",
+   h:"We want to know who it **belongs to**. 🎒",h2:"**Whose + noun** asks about the owner. Example: **Whose** car is that? It's my dad's."},
+  {type:"fix",tag:"my vs mine",text:"Find the mistake.",opts:["Have you seen","mine","football boots?"],a:1,fix:"my",
+   rule:"There is a noun after it (**football boots**) → possessive adjective **my**.",
+   h:"Is there a noun after the wrong word? ⚽",h2:"Before a noun → **my, your, his, her, our, their** · Alone → **mine, yours, his, hers, ours, theirs**."},
+  {tag:"one / ones",text:"A: Which coat do you like?\nB: The green ___.",opts:["one","ones","it","coat one"],a:0,
+   rule:"**Coat** is singular → **one**. For plurals (boots) we use **ones**.",
+   h:"How many coats? One or more? 🧥",h2:"Singular → **one** (the green one) · Plural → **ones** (the leather ones)."},
+  {tag:"too / enough",text:"True or false?\n“The shoes are not big enough for me” means the shoes are too small.",opts:TF,a:0,
+   rule:"True! **not big enough** = smaller than I need = **too small**.",
+   h:"If something is not big enough, is it too big or too small? 👞",h2:"**too + adjective** = more than you need · **adjective + enough** = the right amount."}
+ ]},
+ {since:2,unit:5,name:"Reflexive Pronouns",short:"myself / -selves",rule:"Use a reflexive pronoun when the subject and the object are the same person: myself, yourself, himself, herself, itself, ourselves, yourselves, themselves · Also = without help: I fixed it myself",questions:[
+  {tag:"Reflexive · she",text:"Sarah cut ___ while she was peeling potatoes.",opts:["her","herself","himself","hers"],a:1,
+   rule:"Sarah did the action to **Sarah** → **herself**.",
+   h:"Who got hurt? The same person who did the action. 🔪",h2:"Subject = object → reflexive pronoun. **she → herself**, **he → himself**."},
+  {tag:"Reflexive · they",text:"The people injured ___ when they were escaping from the bull.",opts:["themself","theirselves","themselves","them"],a:2,
+   rule:"**The people** = they → **themselves** (plural → -selves).",
+   h:"**The people** is plural. Singular ends in -self, plural ends in…? 🐂",h2:"Plural: **ourselves, yourselves, themselves**. Example: They enjoyed **themselves**."},
+  {type:"fix",tag:"Reflexive · we",text:"Find the mistake.",opts:["We","saw","ourself","on Channel 9 last night."],a:2,fix:"ourselves",
+   rule:"**We** is plural → **ourselves**.",
+   h:"**We** is more than one person. 📺",h2:"Plural reflexive pronouns end in **-selves**: ourselves, yourselves, themselves."},
+  {tag:"Without help",text:"Nobody helped me. I fixed the hair dryer ___.",opts:["me","myself","by me","mine"],a:1,
+   rule:"Without anyone's help → **myself**: I fixed it **myself**.",
+   h:"The reflexive pronoun can also mean “without anyone's help”. 🔧",h2:"**I** did it **myself** = nobody helped me."},
+  {tag:"himself",text:"Is this sentence correct?\n“My grandfather slipped on a rug and hurt hisself.”",opts:TF,a:1,
+   rule:"The correct word is **himself**. **Hisself** is not a word.",
+   h:"Check the reflexive pronoun for **he**. 👴",h2:"he → **himself** · she → **herself** · it → **itself**."}
+ ]},
+ {since:2,unit:5,name:"Because versus So",short:"because / so",rule:"because + a reason (Why?) · so + a result (What happened next?)",questions:[
+  {tag:"so · result",text:"The floor was wet, ___ Ahmed slipped and fell.",opts:["because","so","but","when"],a:1,
+   rule:"Slipping and falling is the **result** → **so**.",
+   h:"Is “Ahmed slipped and fell” the reason or the result? 💧",h2:"**so** introduces a result. Example: It was raining, **so** I took an umbrella."},
+  {tag:"because · reason",text:"Jerry called the emergency number 112 ___ there was an emergency.",opts:["so","because","or","but"],a:1,
+   rule:"“There was an emergency” is the **reason** → **because**.",
+   h:"Ask **why** Jerry called. 📞",h2:"**because** introduces a reason. It answers the question **Why?**"},
+  {type:"fix",tag:"because · reason",text:"Find the mistake.",opts:["Abdullah fell off his bike","so","he was riding","too fast."],a:1,fix:"because",
+   rule:"“He was riding too fast” is the **reason** → **because**.",
+   h:"Why did Abdullah fall? 🚲",h2:"Reason → **because** · Result → **so**."},
+  {tag:"so · result",text:"There were a lot of accidents at the intersection, ___ they installed traffic lights.",opts:["because","so","although","when"],a:1,
+   rule:"Installing traffic lights is the **result** → **so**.",
+   h:"What happened **after** the accidents? 🚦",h2:"**so** = and that's why… Example: I was tired, **so** I went to bed."},
+  {tag:"Meaning",text:"True or false?\n“because” introduces a result, and “so” introduces a reason.",opts:TF,a:1,
+   rule:"It's the opposite! **because** = reason · **so** = result.",
+   h:"Think: I stayed home **because** I was sick. Is “I was sick” the reason? 🤒",h2:"**because** → reason (why) · **so** → result (what happened)."}
+ ]},
+ {since:2,unit:5,name:"So and Neither",short:"So do I / Neither",rule:"Agree with a positive sentence → So + helping verb + I · Agree with a negative sentence → Neither + helping verb + I · Use the same helping verb (am, do, did, have)",questions:[
+  {tag:"So am I",text:"A: I'm a careful driver.\nB: ___",opts:["So am I.","So do I.","Neither am I.","I am so."],a:0,
+   rule:"A positive sentence with **am** → **So am I.**",
+   h:"Is A's sentence positive or negative? Which verb does it use? 🚗",h2:"Positive → **So + same verb + I**. I'm… → **So am I.**"},
+  {tag:"Neither did I",text:"A: I didn't slip on the wet floor.\nB: ___",opts:["So did I.","Neither did I.","Neither didn't I.","So didn't I."],a:1,
+   rule:"A negative sentence with **did** → **Neither did I.**",
+   h:"A's sentence is negative (**didn't**). Which word do we use for negative agreement? 🙅‍♀️",h2:"Negative → **Neither + positive verb + I**. Never “Neither didn't I”."},
+  {tag:"Neither have I",text:"A: I've never broken an arm.\nB: ___",opts:["So have I.","Neither do I.","Neither have I.","So did I."],a:2,
+   rule:"**never** makes the sentence negative, and the verb is **have** → **Neither have I.**",
+   h:"**never** = not ever. Is the sentence positive or negative? 💪",h2:"I've never… → **Neither have I.** · I've been… → **So have I.**"},
+  {type:"fix",tag:"So do I",text:"Find the mistake.",opts:["A: I always wear a seat belt.","B: So","am","I."],a:2,fix:"do",
+   rule:"**wear** is simple present → helping verb **do**: **So do I.**",
+   h:"**I wear** has no am/is/are. Which helping verb is hidden? 🔍",h2:"Simple present → **So do I / Neither do I** · Simple past → **So did I / Neither did I**."},
+  {tag:"So did I",text:"A: I burned myself on the stove.\nB: ___",opts:["So did I.","So do I.","Neither did I.","So was I."],a:0,
+   rule:"A positive sentence in the past (**burned**) → **So did I.**",
+   h:"**burned** is the past tense. Which helping verb is used for the past? 🔥",h2:"Past positive → **So did I.** · Past negative → **Neither did I.**"}
+ ]},
+ {since:2,unit:5,name:"Must, Should & Adverbs of Manner",short:"must / should / -ly",rule:"must = laws and rules (strong) · should = advice · Adverbs of manner say how: adjective + -ly (slow → slowly, careful → carefully) · good → well · fast → fast · hard → hard",questions:[
+  {tag:"must · rules",text:"You ___ stop at a red traffic light. It's the law.",opts:["should","must","could","might"],a:1,
+   rule:"A **law** or rule → **must**.",
+   h:"Is this friendly advice or a law? 🚦",h2:"Laws and rules → **must** · Advice → **should**. **must** is stronger."},
+  {tag:"should · advice",text:"You look very tired. You ___ take a break.",opts:["must","should","mustn't","shouldn't"],a:1,
+   rule:"Friendly **advice** → **should**.",
+   h:"Is this a law, or is the speaker giving advice? 😴",h2:"Advice → **should + base verb**. Example: You **should** drink more water."},
+  {tag:"good → well",text:"He's a good player. He plays ___.",opts:["good","goodly","well","better"],a:2,
+   rule:"The adverb of **good** is **well**.",
+   h:"How does he play? We need an adverb, but it's a special one. ⚽",h2:"Irregular adverbs: good → **well** · fast → **fast** · hard → **hard**."},
+  {type:"fix",tag:"Adverbs of manner",text:"Find the mistake.",opts:["Brian","drives","reckless.","He never stops at stop signs."],a:2,fix:"recklessly.",
+   rule:"We need an adverb to say **how** he drives → **recklessly**.",
+   h:"Which word describes **how** Brian drives? 🏎️",h2:"Verb + **adverb**: drive **slowly**, walk **quickly**, drive **recklessly**."},
+  {tag:"Spelling",text:"Is this sentence correct?\n“Please drive carefuly.”",opts:TF,a:1,
+   rule:"Adjectives ending in **l** double the l: careful → **carefully**.",
+   h:"Count the letter **l** in the adverb! ✍️",h2:"Adjective ending in -l + **ly**: careful → careful**ly**, beautiful → beautiful**ly**."}
+ ]},
+ {since:2,unit:5,name:"Prepositions of Place & Directions",short:"next to / turn left",rule:"next to · between … and … · across from · on the corner · near / far from · in + city · on + street / floor · Directions: Turn left / Turn right / Go straight",questions:[
+  {tag:"between … and …",text:"The bank is ___ the post office and the restaurant.",opts:["next","between","across","on"],a:1,
+   rule:"Two places joined with **and** → **between … and …**.",
+   h:"The bank is in the middle of two places. 🏦",h2:"**between** A **and** B = in the middle. Example: Sara sits **between** Noura **and** Lama."},
+  {tag:"in + city",text:"I live ___ Jeddah.",opts:["in","on","at","to"],a:0,
+   rule:"With a city → **in**: I live **in** Jeddah.",
+   h:"Jeddah is a city. 🏙️",h2:"**in** + city · **on** + street · **on** + floor."},
+  {tag:"on + floor",text:"Our apartment is ___ the third floor.",opts:["in","at","on","to"],a:2,
+   rule:"A floor of a building → **on**: **on** the third floor.",
+   h:"Which preposition do we use with floors? 🏢",h2:"**on** the first / second / third floor · **on** First Avenue."},
+  {type:"fix",tag:"next to",text:"Find the mistake.",opts:["The pharmacy","is next","from","the bookstore."],a:2,fix:"to",
+   rule:"We always say **next to**: The pharmacy is **next to** the bookstore.",
+   h:"Which little word always comes after **next**? 💊",h2:"**next to** · **across from** · **far from** · **near** (no extra word)."},
+  {tag:"Directions",text:"A: Excuse me, where is the museum?\nB: ___ straight and turn left at the end of the street.",opts:["Going","Go","Goes","To go"],a:1,
+   rule:"Directions use the **imperative** = base verb: **Go** straight.",
+   h:"Directions are instructions. Which verb form do we use for instructions? 🗺️",h2:"Imperatives for directions: **Go** straight · **Turn** left · **Take** a right."}
+ ]},
+ {since:2,unit:6,name:"Should, Ought To, Might, Could & Had Better",short:"giving advice",rule:"might / could = gentle advice · should / ought to = advice (ought to is a little stronger) · had better ('d better) = the strongest advice · all + base verb · negative: shouldn't · ought not to · 'd better not",questions:[
+  {tag:"had better",text:"She has been sick for a couple of days. She ___ see a doctor.",opts:["'d better","'d better to","better had","had to better"],a:0,
+   rule:"**had better** + base verb, with no **to** → She**'d better** see a doctor.",
+   h:"It's strong advice. Is there **to** after had better? 🤒",h2:"**had better ('d better) + base verb**. Example: You**'d better** hurry."},
+  {tag:"ought to",text:"You ought ___ stay home today.",opts:["to","for","—","be"],a:0,
+   rule:"**ought to** + base verb → You **ought to** stay home.",
+   h:"**ought** always needs one small word after it. 🏠",h2:"**ought to + base verb** · Negative: **ought not to**."},
+  {type:"fix",tag:"'d better not",text:"Find the mistake.",opts:["You","'d better","not to","take this medicine."],a:2,fix:"not",
+   rule:"Negative: **'d better not** + base verb, with no **to**.",
+   h:"Look at the small word after **not**. 💊",h2:"**You'd better not take** it. Never “'d better not to”."},
+  {tag:"Strongest advice",text:"Which one is the strongest advice?",opts:["You might stay.","You could stay.","You should stay.","You'd better stay."],a:3,
+   rule:"**had better** is stronger than should and ought to. **Might** and **could** are the weakest.",
+   h:"Think about the order: might / could → should / ought to → … 💪",h2:"Weakest → strongest: **might / could** → **should** → **ought to** → **had better**."},
+  {tag:"shouldn't",text:"Is this sentence correct?\n“You shouldn't go to bed so late.”",opts:TF,a:0,
+   rule:"Correct! Negative advice = **shouldn't + base verb**.",
+   h:"Check: **shouldn't** + **go** (base verb). ✅",h2:"Negative advice: **shouldn't** + base verb. Example: You **shouldn't** eat too much sugar."}
+ ]},
+ {since:2,unit:6,name:"Two- and Three-Word Verbs",short:"phrasal verbs",rule:"put off = postpone · give up = stop · take up = begin · throw away = discard · turn down = refuse · get along with = be friendly · put up with = accept a bad situation · a pronoun goes in the middle: throw it away",questions:[
+  {tag:"put off",text:"I'm busy tonight. Can we ___ the meeting until next week?",opts:["put off","put up with","take up","give up"],a:0,
+   rule:"**put off** = postpone (move to a later time).",
+   h:"We want to move the meeting to a later time. 📅",h2:"**put off** = postpone. Example: They **put off** the trip because of the rain."},
+  {tag:"give up",text:"He wants to stop eating sweets. He should ___ sweets.",opts:["take up","give up","turn down","get along with"],a:1,
+   rule:"**give up** = stop doing something.",
+   h:"Which verb means **stop**? 🍬",h2:"**give up** = stop · **take up** = begin. Example: She **gave up** coffee."},
+  {type:"fix",tag:"Pronoun position",text:"Find the mistake.",opts:["I can't find my old sneakers.","Did you","throw away them?"],a:2,fix:"throw them away?",
+   rule:"With a **pronoun**, it goes between the verb and the particle → **throw them away**.",
+   h:"Where does a pronoun (it, them) go in a two-word verb? 👟",h2:"Noun: throw **the sneakers** away / throw away **the sneakers** · Pronoun: throw **them** away only."},
+  {tag:"get along with",text:"I get along well ___ Fatima. We're good friends.",opts:["to","with","on","for"],a:1,
+   rule:"**get along with** someone = be friendly with them.",
+   h:"This is a three-word verb. What is the last word? 🤝",h2:"**get along with** = be friendly · **put up with** = accept a bad situation."},
+  {tag:"turn down",text:"True or false?\n“The committee turned down my proposal” means the committee accepted it.",opts:TF,a:1,
+   rule:"**turn down** = refuse. The committee said **no**.",
+   h:"Does **turn down** mean yes or no? 📄",h2:"**turn down** = refuse. Example: She **turned down** the job offer."}
+ ]},
+ {since:2,unit:6,name:"How Much / How Many & Quantity",short:"much / many",rule:"How many + plural count nouns · How much + noncount nouns · a lot of / lots of = a big amount · many (count) / much (noncount) in negatives · a few (count) / a little (noncount) = a small amount",questions:[
+  {tag:"How many",text:"How ___ sisters do you have?",opts:["much","many","lot","few"],a:1,
+   rule:"**sisters** is a plural count noun → **How many**.",
+   h:"Can you count sisters? 👭",h2:"Count nouns (sisters, books) → **How many** · Noncount (water, sugar) → **How much**."},
+  {tag:"How much",text:"How ___ water do you drink every day?",opts:["many","much","few","lots"],a:1,
+   rule:"**water** is a noncount noun → **How much**.",
+   h:"Can you say “one water, two waters”? 💧",h2:"Noncount nouns: water, fruit, salt, exercise → **How much**."},
+  {tag:"many · negative",text:"I don't eat ___ vegetables.",opts:["much","many","a little","little"],a:1,
+   rule:"**vegetables** is a plural count noun → **many** in a negative sentence.",
+   h:"Can you count vegetables? 🥕",h2:"Negative: **not many** + count nouns · **not much** + noncount nouns."},
+  {type:"fix",tag:"a little · noncount",text:"Find the mistake.",opts:["I eat","a few","salt.","It's not good for you."],a:1,fix:"a little",
+   rule:"**salt** is noncount → **a little**, not a few.",
+   h:"Can you count salt? 🧂",h2:"**a few** + count nouns (a few carrots) · **a little** + noncount nouns (a little salt)."},
+  {tag:"lots of",text:"Is this sentence correct?\n“I eat lots of fruit every day.”",opts:TF,a:0,
+   rule:"Correct! **lots of** (= a lot of) works with both count and noncount nouns.",
+   h:"Can **lots of** go with any noun? 🍎",h2:"**a lot of / lots of** + count or noncount nouns: lots of apples, lots of fruit."}
+ ]},
+ {since:2,unit:6,name:"Medicine Words & Clauses with When",short:"when… / medicine",rule:"What do you do when you have a cold? → I take some aspirin. · How do you feel when you exercise? → I feel great! · Use the simple present in both parts · The when-clause can come first (+ comma) or second",questions:[
+  {tag:"Medicine words",text:"A: What do you do when you have a cough?\nB: I take ___.",opts:["a cough syrup","a cream","sunglasses","a bandage"],a:0,
+   rule:"For a cough we take **a cough syrup**.",
+   h:"Which one is a medicine you drink for a cough? 🤧",h2:"cough → **cough syrup** · headache → **painkiller** · rash → **cream**."},
+  {tag:"Medicine words",text:"A: What do you do when you have a rash?\nB: I use ___.",opts:["a cream","a cough syrup","warm milk","vitamins"],a:0,
+   rule:"For a rash on the skin we use **a cream**.",
+   h:"A rash is on your skin. What do you put on skin? 🧴",h2:"rash → **use a cream** · flu → **stay in bed** · tired → **get some sleep**."},
+  {tag:"When-clauses",text:"How do you feel ___ you don't sleep well?",opts:["so","when","but","what"],a:1,
+   rule:"We ask about a situation → **How do you feel when…?**",
+   h:"Which word introduces a time or situation? ⏰",h2:"**How do you feel when** + situation? → I feel tired / sleepy / great."},
+  {type:"fix",tag:"Simple present in when-clauses",text:"Find the mistake.",opts:["When I","will have","flu,","I stay in bed."],a:1,fix:"have",
+   rule:"In a **when** clause about habits, use the **simple present**: When I **have** flu, I stay in bed.",
+   h:"This sentence is about a habit. Do we need **will**? 🛌",h2:"Habits: **When** + simple present, simple present. Example: When I'm tired, I **go** to bed early."},
+  {tag:"Clause order",text:"True or false?\n“I feel great when I exercise.” means the same as “When I exercise, I feel great.”",opts:TF,a:0,
+   rule:"True! The **when** clause can come first (with a comma) or second.",
+   h:"Same words, different order. Does the meaning change? 🏃‍♀️",h2:"**When** I exercise**,** I feel great. = I feel great **when** I exercise."}
+ ]}
+];
+
 const SECTIONS0 = [
  {name:"The Passive", short:"Passive", rule:"be + past participle · present, past, present perfect, future · by + doer", ids:[0,1,2,7,3]},
  {name:"Comparison of Adjectives", short:"Comparison", rule:"-er / more … than for two things · the -est / the most … for all", ids:[4,14,5]},
@@ -846,6 +1038,17 @@ const plain = h => String(h).replace(/<br>/g,"\n").replace(/<em>(.*?)<\/em>/g,"*
 const DEFAULT_DATA = {sections:NEW_SECTIONS.concat(SECTIONS0.map((x,k)=>({unit:4,name:x.name,short:x.short,rule:x.rule,
   questions:x.ids.map(id=>{const q=Q0[id];return {tag:q.tag,text:plain(q.text),opts:q.opts.slice(),a:q.a,rule:plain(q.rule),h:q.h,h2:q.h2}}).concat(U4_EXTRA[k]||[])})))
   .map(x=>Object.assign({},x,{questions:x.questions.map(q=>Object.assign({type:"",fix:""},q,{opts:q.opts.slice()}))}))};
+const normSec = x => Object.assign({}, x, {questions:x.questions.map(q=>Object.assign({type:"",fix:""},q,{opts:q.opts.slice()}))});
+DEFAULT_DATA.sections.push(...NEW_SECTIONS_2.map(normSec));
+DEFAULT_DATA.bank = BANK_V;
+/* questions saved by the teacher before new units existed: add the new built-in sections (keeps her own edits) */
+function mergeNew(saved){
+  if(!saved||!Array.isArray(saved.sections))return saved;
+  const v=+saved.bank||1; if(v>=BANK_V)return saved;
+  const names=new Set(saved.sections.map(x=>x&&x.name));
+  const add=DEFAULT_DATA.sections.filter(x=>(x.since||1)>v&&!names.has(x.name));
+  return Object.assign({},saved,{sections:saved.sections.concat(add),bank:BANK_V});
+}
 let SECTIONS=[], Q=[], N=0, DATA=null, UNITS_SEL=null;
 const str=(v,max)=>typeof v==="string"?v.slice(0,max):"";
 const LETTERS="ABCDEFGH";
@@ -1436,7 +1639,7 @@ function validate(){const errs=[];let n=0;
   return errs}
 async function saveQuestions(){edErrors=validate();if(edErrors.length){renderEditor();window.scrollTo({top:0,behavior:"smooth"});return}
   if(!db)return;saving=true;renderEditor();
-  try{const clean=cleanData(E);await db.doc("quiz/questions").set({sections:clean.sections,savedAt:Date.now()});
+  try{const clean=cleanData(E);await db.doc("quiz/questions").set({sections:clean.sections,bank:BANK_V,savedAt:Date.now()});
     applyData(clean);E=clone(clean);dirty=false;saving=false;renderEditor();toast("Saved. The next race uses these questions.")}
   catch(e){saving=false;renderEditor();toast(e&&e.code==="invalid_argument"?"Only the page owner or an editor can save questions.":"Couldn't save. Check your connection and try again.")}}
 
@@ -1532,7 +1735,7 @@ async function boot(saved){
   render();
   try{ [room,user,db]=await Promise.all(["room","user","db"].map(n=>window.claude?claude.use(n).catch(()=>null):null)); }catch(e){}
   if(db){ db.doc("quiz/questions").onSnapshot(snap=>{
-      const d=snap.exists?cleanData(snap.data()):null; const next=d||DEFAULT_DATA;
+      const d=snap.exists?cleanData(mergeNew(snap.data())):null; const next=d||DEFAULT_DATA;
       if(JSON.stringify(next)===JSON.stringify(DATA))return;
       if(S.phase==="play"&&H.view==="student"){pendingData=next;return}
       applyData(next); if(H.view==="editor"&&!dirty)E=clone(next);
