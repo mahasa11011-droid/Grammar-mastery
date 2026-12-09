@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Grammar Evolution · Units 3 & 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{
+  --ink:#2B2440; --muted:#7A7193; --pink:#E85A9B; --pink2:#FFD6E8; --pinkbg:#FFF0F6;
+  --blue:#4C96D2; --blue2:#D6ECFB; --bluebg:#EEF7FF; --gold:#F4B73E; --mint:#34B386; --red:#E2557A;
+  --card:#fff; --line:#EFE3F0; --r:22px; --sh:0 10px 30px rgba(120,80,160,.13);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;min-height:100%}
+body{font-family:'Nunito',system-ui,sans-serif;color:var(--ink);background:linear-gradient(160deg,#FFEAF4 0%,#F3EEFF 45%,#E4F3FF 100%) fixed;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.fred{font-family:'Fredoka','Nunito',sans-serif;font-weight:600;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+input,select{font:inherit}
+.wrap{max-width:920px;margin:0 auto;padding:18px 16px 60px}
+.wide{max-width:1260px}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:22px}
+.muted{color:var(--muted)}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.spacer{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:999px;font-weight:800;font-size:17px;background:linear-gradient(135deg,#F27BB2,#E85A9B);color:#fff;box-shadow:0 6px 0 #C2427C,0 10px 18px rgba(232,90,155,.35);transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #C2427C}
+.btn[disabled]{background:#E7DDE9;color:#A99BB0;box-shadow:0 6px 0 #D2C6D5;cursor:not-allowed}
+.btn.blue{background:linear-gradient(135deg,#79B8EA,#4C96D2);box-shadow:0 6px 0 #2F74AE,0 10px 18px rgba(76,150,210,.3)}
+.btn.ghost{background:#fff;color:var(--pink);box-shadow:0 0 0 2px var(--pink2) inset}
+.btn.sm{padding:8px 16px;font-size:14px;box-shadow:0 4px 0 #C2427C}
+.btn.sm.ghost{box-shadow:0 0 0 2px var(--pink2) inset}
+.btn.sm.blue{box-shadow:0 4px 0 #2F74AE}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-weight:800;font-size:13px;background:var(--pink2);color:#B23C72}
+.chip.blue{background:var(--blue2);color:#2F6FA5}
+.chip.gold{background:#FFF0C9;color:#9A6B00}
+.chip.mint{background:#D9F5EA;color:#1E7D5B}
+.chip.red{background:#FFE0E8;color:#B5284F}
+.chip.gray{background:#EEEAF2;color:#6F6582}
+.field{display:block;margin:0 0 14px}
+.field span{display:block;font-weight:800;margin-bottom:6px}
+.field input,.field select{width:100%;padding:13px 16px;border-radius:14px;border:2px solid var(--line);background:#FFFBFD;font-size:17px;outline:none}
+.field input:focus,.field select:focus{border-color:#F3A3C8}
+.title-big{font-size:34px;line-height:1.1}
+.logo{display:flex;align-items:center;gap:10px}
+.logo b{font-family:'Fredoka';font-size:22px;color:var(--pink)}
+.hero{display:grid;grid-template-columns:220px 1fr;gap:22px;align-items:center}
+@media (max-width:640px){.hero{grid-template-columns:1fr;text-align:center}.hero .dragon{max-width:200px;margin:0 auto}}
+.dragon{width:100%;height:auto;display:block;overflow:visible}
+.dg-legend{animation:float 3s ease-in-out infinite}
+.dg-spark{animation:twinkle 1.8s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+.dg-aura{animation:pulse 2.6s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+.dg-wingR,.dg-wingL{transform-box:fill-box}
+.idle .dragon{animation:bob 2.4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes bob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.015)}}
+@keyframes twinkle{0%,100%{opacity:.35;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
+@keyframes pulse{0%,100%{opacity:.7;transform:scale(.96)}50%{opacity:1;transform:scale(1.03)}}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}
+.sw{width:74px;border-radius:16px;padding:6px;border:3px solid transparent;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.sw.on{border-color:var(--pink)}
+.sw small{display:block;text-align:center;font-weight:800;font-size:12px}
+/* top bar */
+.topbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.topbar .mini{width:54px}
+.pill{background:#fff;border-radius:999px;padding:7px 14px;font-weight:800;box-shadow:0 3px 10px rgba(120,80,160,.1);display:inline-flex;gap:6px;align-items:center}
+.dots{display:flex;gap:6px}
+.dot{width:14px;height:14px;border-radius:50%;background:#EADFEF}
+.dot.cur{background:#fff;box-shadow:0 0 0 3px var(--pink) inset}
+.dot.ok{background:var(--mint)}.dot.half{background:var(--gold)}.dot.no{background:var(--red)}
+.bar{height:12px;border-radius:99px;background:#F1E8F3;overflow:hidden}
+.bar>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#F7A6CA,#E85A9B);transition:width .5s}
+.bar.blue>i{background:linear-gradient(90deg,#9CCFF3,#4C96D2)}
+.bar.mint>i{background:linear-gradient(90deg,#9EE2C8,#34B386)}
+.bar.gold>i{background:linear-gradient(90deg,#FFD978,#F4B73E)}
+.bar.red>i{background:linear-gradient(90deg,#FFB0C4,#E2557A)}
+/* map */
+.map{display:grid;gap:14px;margin-top:18px}
+.node{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:20px;background:#fff;box-shadow:var(--sh);position:relative}
+.node .ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:var(--pinkbg);flex:none}
+.node.locked{opacity:.55}
+.node.locked .ic{background:#F1EDF4;filter:grayscale(1)}
+.node.cur{box-shadow:0 0 0 3px var(--pink),var(--sh)}
+.node.done .ic{background:#DDF6EC}
+/* question card */
+.qcard{background:#fff;border-radius:26px;box-shadow:var(--sh);padding:22px;position:relative}
+.qtags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.qprompt{font-size:21px;font-weight:800;line-height:1.35;margin:4px 0 16px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;padding:14px 16px;border-radius:16px;border:2px solid var(--line);background:#FFFCFE;font-size:17px;font-weight:700;transition:transform .08s,border-color .15s,background .15s}
+.opt .k{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--pink2);color:#B23C72;font-weight:900;flex:none}
+.opt:hover:not([disabled]){border-color:#F5B6D3}
+.opt.sel{border-color:var(--pink);background:#FFF0F7}
+.opt.right{border-color:var(--mint);background:#E9FAF3}.opt.right .k{background:var(--mint);color:#fff}
+.opt.wrong{border-color:var(--red);background:#FFF0F4}.opt.wrong .k{background:var(--red);color:#fff}
+.opt[disabled]{opacity:.5;cursor:default}
+.chat{display:grid;gap:8px;margin-bottom:14px}
+.bubble{max-width:80%;padding:10px 14px;border-radius:18px;background:var(--bluebg);font-weight:700}
+.bubble b{display:block;font-size:12px;color:var(--blue);text-transform:uppercase;letter-spacing:.04em}
+.bubble.me{justify-self:end;background:#FFF0F7}
+.bubble.me b{color:var(--pink)}
+.fillsent{font-size:20px;font-weight:700;line-height:1.6;margin-bottom:12px}
+.fillin{width:100%;padding:14px 16px;border-radius:14px;border:2px solid var(--line);font-size:19px;font-weight:700;outline:none}
+.fillin:focus{border-color:#F3A3C8}
+.zone{min-height:62px;border-radius:18px;border:2.5px dashed #F2BBD5;background:#FFF7FB;padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.zone.hot{background:#FFE6F2;border-color:var(--pink)}
+.zone .ph{color:#C9A9BC;font-weight:700}
+.pool{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;min-height:50px;padding:6px;border-radius:16px}
+.tile{padding:10px 15px;border-radius:13px;background:#fff;border:2px solid #E9DDF0;box-shadow:0 3px 0 #E2D4EA;font-weight:800;font-size:16px;touch-action:none;user-select:none;-webkit-user-select:none}
+.tile.sel{border-color:var(--pink);box-shadow:0 3px 0 var(--pink)}
+.tile.ok{border-color:var(--mint);background:#E9FAF3;box-shadow:0 3px 0 #9ED9C2}
+.tile.bad{border-color:var(--red);background:#FFF0F4;box-shadow:0 3px 0 #F3A9BB}
+.dghost{position:fixed;z-index:999;pointer-events:none;opacity:.92;transform:rotate(-3deg) scale(1.05)}
+.dragging{opacity:.35}
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.bin{border-radius:18px;border:2.5px dashed #BBDCF5;background:#F4FAFF;padding:10px;min-height:120px;display:flex;flex-direction:column;gap:8px}
+.bin.hot{background:#E3F2FF;border-color:var(--blue)}
+.bin h4{margin:0 0 4px;font-family:Fredoka;font-size:18px;color:#2F6FA5;text-align:center}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.match .tile{width:100%;text-align:left}
+.pair-0{border-color:#F27BB2!important;background:#FFEAF4!important}
+.pair-1{border-color:#4C96D2!important;background:#E5F3FF!important}
+.pair-2{border-color:#8A68D6!important;background:#F0EAFF!important}
+.pair-3{border-color:#F4B73E!important;background:#FFF5DB!important}
+.tok{display:inline-block;margin:4px 3px;padding:9px 13px;border-radius:12px;border:2px solid var(--line);background:#FFFCFE;font-size:19px;font-weight:800}
+.tok.sel{border-color:var(--pink);background:#FFE9F4}
+.tok.right{border-color:var(--mint);background:#E9FAF3}
+.tok.wrong{border-color:var(--red);background:#FFF0F4}
+.actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.fb{margin-top:16px;border-radius:20px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start;animation:pop .35s ease}
+.fb .em{font-size:30px;line-height:1}
+.fb h3{font-size:20px;margin-bottom:4px}
+.fb.ok{background:#E9FAF3;border:2px solid #A8E5CD}
+.fb.try{background:#FFF7E3;border:2px solid #FFE0A0}
+.fb.no{background:#FFF0F4;border:2px solid #F7BACB}
+.fb p{margin:4px 0 0;font-weight:600;line-height:1.45}
+@keyframes pop{0%{transform:scale(.92);opacity:0}100%{transform:scale(1);opacity:1}}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+/* overlay / evolution */
+.overlay{position:fixed;inset:0;z-index:50;background:rgba(43,36,64,.55);display:grid;place-items:center;padding:16px;backdrop-filter:blur(3px)}
+.evo{background:#fff;border-radius:30px;padding:26px;max-width:460px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.25);position:relative;overflow:hidden}
+.evo .stage{width:240px;margin:6px auto;position:relative}
+.evo .flash{position:absolute;inset:-30px;background:radial-gradient(circle,#fff 30%,rgba(255,255,255,0) 70%);opacity:0;pointer-events:none}
+.evo.go .old{animation:evoShake 1.2s ease-in forwards}
+.evo.go .flash{animation:flash 1.6s ease forwards}
+.evo .new{position:absolute;inset:0;opacity:0;transform:scale(.4)}
+.evo.go .new{animation:evoIn .8s 1.3s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes evoShake{0%{transform:scale(1)}30%{transform:scale(1.04) rotate(-4deg)}50%{transform:scale(1.06) rotate(4deg)}70%{transform:scale(1.1) rotate(-6deg);filter:brightness(1.6)}100%{transform:scale(.3);opacity:0;filter:brightness(3)}}
+@keyframes flash{0%,60%{opacity:0}75%{opacity:1}100%{opacity:0}}
+@keyframes evoIn{to{opacity:1;transform:scale(1)}}
+.evo .msg{opacity:0}
+.evo.go .msg{animation:fadeUp .5s 1.9s forwards}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.cf{position:absolute;top:-20px;width:10px;height:14px;border-radius:3px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:14px;background:#FFF5D6;font-weight:900;color:#8A6100}
+/* report */
+.rep-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media (max-width:640px){.rep-grid{grid-template-columns:repeat(2,1fr)}}
+.stat{background:#FFF7FB;border-radius:18px;padding:12px;text-align:center}
+.stat b{display:block;font-family:Fredoka;font-size:26px;color:var(--pink)}
+.stat small{font-weight:800;color:var(--muted)}
+.brow{display:grid;grid-template-columns:minmax(150px,220px) 1fr 48px;gap:10px;align-items:center;margin:7px 0;font-weight:700}
+.brow small{font-weight:600;color:var(--muted)}
+.sec{margin-top:18px}
+.sec h3{font-size:19px;margin-bottom:8px;color:#6A3E8E}
+.list{margin:0;padding-left:20px;line-height:1.6;font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:700px){.two{grid-template-columns:1fr}}
+/* teacher */
+.t-head{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.join{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
+.join .qr{background:#fff;padding:8px;border-radius:14px}
+.pin{font-family:Fredoka;font-size:40px;letter-spacing:.12em;color:var(--pink)}
+.link{font-size:13px;word-break:break-all;background:#F7F2FA;border-radius:10px;padding:8px 10px;font-weight:700}
+.counters{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+@media (max-width:760px){.counters{grid-template-columns:repeat(2,1fr)}}
+.tabs{display:flex;gap:8px;margin:18px 0 12px;flex-wrap:wrap}
+.tab{padding:10px 18px;border-radius:999px;font-weight:900;background:#fff;box-shadow:0 3px 10px rgba(120,80,160,.1)}
+.tab.on{background:var(--pink);color:#fff}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.fchip{padding:7px 13px;border-radius:999px;font-weight:800;font-size:14px;background:#fff;border:2px solid var(--line)}
+.fchip.on{border-color:var(--pink);background:#FFF0F7;color:#B23C72}
+.tbl{width:100%;border-collapse:separate;border-spacing:0 8px;font-size:14px}
+.tbl th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);padding:0 10px}
+.tbl td{background:#fff;padding:10px;vertical-align:middle}
+.tbl tr td:first-child{border-radius:14px 0 0 14px}
+.tbl tr td:last-child{border-radius:0 14px 14px 0}
+.tbl tr.click{cursor:pointer}
+.tbl tr.click:hover td{background:#FFF7FB}
+.sdot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.tscroll{overflow-x:auto}
+.mini-dg{width:40px;display:inline-block;vertical-align:middle}
+.modal{background:#fff;border-radius:26px;max-width:860px;width:100%;max-height:92vh;overflow:auto;padding:22px;position:relative}
+.x{position:absolute;top:12px;right:14px;font-size:26px;font-weight:900;color:var(--muted)}
+.qrow{display:grid;grid-template-columns:1fr 120px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.note{background:#FFF7E3;border-radius:14px;padding:10px 14px;font-weight:700;font-size:14px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#2B2440;color:#fff;padding:10px 18px;border-radius:999px;font-weight:800;z-index:70}
+#print{display:none}
+@media print{
+  body{background:#fff}
+  body.printing #app, body.printing #fx{display:none}
+  body.printing #print{display:block}
+  .pbreak{page-break-after:always}
+  .card,.qcard{box-shadow:none;border:1px solid #eee}
+  .bar{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .bar>i,.stat,.chip{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style></head>
+<body>
+<div id="app"></div><div id="fx"></div><div id="print"></div>
+<script>
+/* ================= CONTENT: Mega Goal 1 · Units 3 & 4 grammar ================= */
+const TOPICS = {
+  pred:     {u:3, l:'G',   name:'Will / be going to for predictions', tip:'Use will or be going to + base verb for predictions: "It will rain." / "It is going to rain." Never add -s, -ing or "to" after will.'},
+  decide:   {u:3, l:'G',   name:'Will for offers & quick decisions', tip:'When you decide at the moment of speaking (offers, promises), use will: "I\'ll help you." Use be going to for plans made before.'},
+  plan:     {u:3, l:'G',   name:'Going to (plans) vs will (not sure)', tip:'Be going to = a plan already decided. Will + maybe/probably = you are not sure yet.'},
+  futprog:  {u:3, l:'G',   name:'Future progressive', tip:'will + be + verb-ing shows an action in progress at a time in the future: "At 5 tomorrow, I\'ll be swimming."'},
+  arrange:  {u:3, l:'FMF', name:'Present progressive for future arrangements', tip:'Use am/is/are + verb-ing for fixed future arrangements with a time: "We\'re flying to Dubai tonight."'},
+  simprog:  {u:3, l:'FMF', name:'Present simple vs present progressive', tip:'Present simple = habits and routines (every day, usually). Present progressive = happening now or temporary (now, Listen!, these days).'},
+  suggest:  {u:3, l:'FMF', name:'Making suggestions', tip:'Let\'s + base verb. → How about + verb-ing? → Why don\'t we + base verb?'},
+  respond:  {u:3, l:'FMF', name:'Responding to suggestions', tip:'Accept: "Great idea!", "Sounds good!", "Why not!" Refuse politely: "Sorry, I can\'t. I have to…"'},
+  tags:     {u:3, l:'FMF', name:'Tag questions', tip:'Positive sentence → negative tag; negative sentence → positive tag. Repeat the helping verb (do/does/is/will/can) + a pronoun.'},
+  passive:  {u:4, l:'G',   name:'The passive', tip:'Passive = be (is/are/was/were/will be/has been) + past participle. Use it when the action matters more than who did it.'},
+  compare:  {u:4, l:'G',   name:'Comparatives & superlatives', tip:'Short adjectives: -er than / the -est. Long adjectives: more … than / the most … Never use both (more bigger, most fastest).'},
+  asas:     {u:4, l:'G',   name:'as … as / not as … as', tip:'as + adjective + as = the same. not as + adjective + as = less. "A is not as tall as B" means B is taller.'},
+  senses:   {u:4, l:'G',   name:'look / sound / smell / taste like', tip:'look like (eyes), sound like (ears or an idea you hear), smell like (nose), taste like (mouth) + a noun.'},
+  demo:     {u:4, l:'FMF', name:'this / that / these / those', tip:'Near: this (one) / these (many). Far: that (one) / those (many).'},
+  imper:    {u:4, l:'FMF', name:'Imperatives', tip:'Imperative = base verb with no subject: "Drink water." Add please to be polite. Negative: "Don\'t …"'},
+  poss:     {u:4, l:'FMF', name:'Possessive adjectives & pronouns', tip:'Before a noun: my, your, his, her, our, their. Alone: mine, yours, his, hers, ours, theirs (no apostrophe).'},
+  whose:    {u:4, l:'FMF', name:'Whose', tip:'Whose asks about the owner: "Whose bag is this?" Who\'s = who is.'},
+  ones:     {u:4, l:'FMF', name:'one / ones', tip:'Use one to replace a singular noun and ones for a plural noun: "the red one", "the big ones".'},
+  tooenough:{u:4, l:'FMF', name:'too / enough', tip:'too + adjective = more than you need. adjective + enough = as much as you need. Enough comes after the adjective.'},
+  article:  {u:4, l:'FMF', name:'a / an', tip:'Choose by the first SOUND: an + vowel sound (an hour, an umbrella), a + consonant sound (a university, a European city).'},
+};
+
+const LEVELS = [
+  {n:1, title:'Grammar Awakening', mission:'Wake up your grammar powers! Use the right forms from Units 3 and 4.', badge:'Spark Badge', icon:'✨'},
+  {n:2, title:'Form Explorer',     mission:'Build sentences, choose correct forms and catch mistakes.', badge:'Builder Badge', icon:'🧩'},
+  {n:3, title:'Meaning in Action', mission:'Choose the structure that matches what you want to say.', badge:'Detective Badge', icon:'🔍'},
+  {n:4, title:'Function Master',   mission:'Choose the right grammar for real situations and dialogues.', badge:'Master Badge', icon:'💬'},
+  {n:5, title:'Grammar Champion',  mission:'Mixed challenge! Correct errors and use form, meaning and function together.', badge:'Champion Crown', icon:'👑'},
+];
+const STAGES = ['Baby', 'Toddler', 'Young', 'Teen', 'Adult', 'Legendary'];
+const LEVEL_PTS = {1:10, 2:10, 3:15, 4:15, 5:20};
+const PASS_MIN = 4; // of 6, correct within two tries
+
+/* type: mc | dialog | fill | order | match | sort | spot
+   dim: form | meaning | function   ·   ch: challenge (★ bonus)                    */
+const QUESTIONS = [
+ // ---------------- LEVEL 1 · Grammar Awakening ----------------
+ {id:'L1-1', lv:1, topic:'pred', dim:'form', type:'mc',
+  prompt:'Which prediction is correct?',
+  options:['Doctors will to use more robots in hospitals.','Doctors will use more robots in hospitals.','Doctors will using more robots in hospitals.','Doctors wills use more robots in hospitals.'],
+  answer:1, mis:{0:'Added "to" after will', 2:'Used -ing after will', 3:'Added -s to will'},
+  hint:'After will we always use the base form of the verb.',
+  exp:'will + base verb: "will use". No "to", no -ing, and will never takes -s.'},
+ {id:'L1-2', lv:1, topic:'compare', dim:'meaning', type:'mc',
+  prompt:'Top speeds — Car A: 120 km/h · Car B: 180 km/h · Car C: 220 km/h. Car C is ______ of the three.',
+  options:['the fastest','faster','the most fast','fastest than'], answer:0,
+  mis:{1:'Used a comparative when comparing three things', 2:'Used "most" with a short adjective', 3:'Mixed the superlative with "than"'},
+  hint:'Comparing one thing with all the others → the + -est.',
+  exp:'One car compared with the whole group → superlative: the fastest (short adjective + -est).'},
+ {id:'L1-3', lv:1, topic:'suggest', dim:'form', type:'match',
+  prompt:'Match each beginning with its correct ending.',
+  pairs:[['Let\'s','order pizza for dinner.'],['How about','ordering pizza for dinner?'],['Why don\'t we','order pizza for dinner?']],
+  hint:'Which one needs -ing? Which ones are questions?',
+  exp:'Let\'s + base verb (a statement). How about + verb-ing? Why don\'t we + base verb? (both questions).'},
+ {id:'L1-4', lv:1, topic:'demo', dim:'meaning', type:'mc',
+  prompt:'You point at some birds far away on a roof. What do you say?',
+  options:['This bird is beautiful.','These birds are beautiful.','That bird is beautiful.','Those birds are beautiful.'],
+  answer:3, mis:{0:'Used a "near" word for something far', 1:'Used a "near" word for something far', 2:'Used a singular word for many things'},
+  hint:'Far + many = ?',
+  exp:'Those = far away + plural. These = near + plural, that = far + singular.'},
+ {id:'L1-5', lv:1, topic:'simprog', dim:'meaning', type:'mc',
+  prompt:'Nada ______ in the library every afternoon.',
+  options:['studies','is studying','study','studying'], answer:0,
+  mis:{1:'Used present progressive for a routine', 2:'Forgot -s with she/he', 3:'Used -ing without a helping verb'},
+  hint:'"every afternoon" = a routine.',
+  exp:'A routine (every afternoon) → present simple. With she → studies.'},
+ {id:'L1-6', lv:1, topic:'compare', dim:'meaning', type:'mc',
+  prompt:'The blue backpack weighs 1 kg. The green backpack weighs 2 kg. The blue backpack is ______ the green one.',
+  options:['lighter than','more light than','the lightest','as light as'], answer:0,
+  mis:{1:'Used "more" with a short adjective', 2:'Used a superlative for two things', 3:'Used "as … as" for things that are different'},
+  hint:'Two things that are different → comparative + than.',
+  exp:'Two different weights → comparative: lighter than (light + -er).'},
+
+ // ---------------- LEVEL 2 · Form Explorer ----------------
+ {id:'L2-1', lv:2, topic:'futprog', dim:'form', type:'order',
+  prompt:'Build a sentence in the future progressive. (One tile is extra.)',
+  tiles:['This time next Monday,','I','will','be','taking','my exams.','takes'], answer:[0,1,2,3,4,5],
+  hint:'Future progressive = will + be + verb-ing.',
+  exp:'This time next Monday, I will be taking my exams. → will + be + taking.'},
+ {id:'L2-2', lv:2, topic:'passive', dim:'form', type:'spot',
+  prompt:'Tap the word that is wrong.',
+  tokens:['The','new','library','will','be','build','next','year.'], wrong:5,
+  hint:'Future passive = will be + past participle.',
+  exp:'It should be "will be built" — the passive needs the past participle (built), not the base verb.'},
+ {id:'L2-3', lv:2, topic:'tags', dim:'form', type:'spot',
+  prompt:'Tap the word that is wrong.',
+  tokens:['Your','brother','plays','football,','isn\'t','he?'], wrong:4,
+  hint:'The main verb is "plays" (present simple). Which helping verb goes with it?',
+  exp:'"plays" uses the helping verb does, so the tag is "doesn\'t he?"'},
+ {id:'L2-4', lv:2, topic:'poss', dim:'form', type:'mc',
+  prompt:'These sunglasses aren\'t mine. I think they\'re ______.',
+  options:['her','hers','she','her\'s'], answer:1,
+  mis:{0:'Used a possessive adjective without a noun', 2:'Used a subject pronoun', 3:'Added an apostrophe to a possessive pronoun'},
+  hint:'There is no noun after the blank.',
+  exp:'With no noun after it, use the possessive pronoun hers (no apostrophe).'},
+ {id:'L2-5', lv:2, topic:'arrange', dim:'form', type:'fill',
+  prompt:'Type the present progressive form of the verb.',
+  sentence:'We ______ (fly) to Jeddah at 6 a.m. tomorrow. Our tickets are booked.',
+  accept:['are flying','\'re flying'],
+  hint:'am / is / are + verb-ing',
+  exp:'We are flying — present progressive for a fixed future arrangement (tickets booked, time given).'},
+ {id:'L2-6', lv:2, topic:'article', dim:'form', type:'sort',
+  prompt:'Drag each phrase to a or an.', bins:['a','an'],
+  cards:[{t:'___ honest answer', b:1},{t:'___ university', b:0},{t:'___ umbrella', b:1},{t:'___ European city', b:0},{t:'___ hour', b:1}],
+  hint:'Listen to the first SOUND, not the first letter.',
+  exp:'an honest / an umbrella / an hour start with vowel sounds. a university / a European city start with a "y" sound.'},
+
+ // ---------------- LEVEL 3 · Meaning Detective ----------------
+ {id:'L3-1', lv:3, topic:'plan', dim:'meaning', type:'dialog',
+  chat:[['Friend','What are you doing next month?']],
+  prompt:'You have already bought the tickets for a trip to AlUla. Choose your answer.',
+  options:['Maybe I\'ll visit AlUla.','I\'m going to visit AlUla.','I visit AlUla next month.','I\'ll probably visit AlUla.'], answer:1,
+  mis:{0:'Used maybe + will for a decided plan', 2:'Used present simple for a future plan', 3:'Used probably + will for a decided plan'},
+  hint:'The plan is already decided (tickets bought).',
+  exp:'A plan already made → be going to: "I\'m going to visit AlUla." Maybe/probably + will is for when you are not sure.'},
+ {id:'L3-2', lv:3, topic:'asas', dim:'meaning', type:'mc',
+  prompt:'Sara\'s laptop is faster than mine. So, my laptop is ______ Sara\'s.',
+  options:['as fast as','not as fast as','faster than','the fastest of'], answer:1,
+  mis:{0:'Used "as … as" for things that are different', 2:'Reversed the comparison', 3:'Used a superlative for two things'},
+  hint:'My laptop is slower. Which phrase means "less fast"?',
+  exp:'not as fast as = less fast. Sara\'s laptop is faster, so mine is not as fast as hers.'},
+ {id:'L3-3', lv:3, topic:'arrange', dim:'meaning', type:'dialog',
+  chat:[['Friend','Are you free on Friday afternoon?']],
+  prompt:'You arranged to visit your cousins last week. Complete your reply: "Sorry, I ______ my cousins."',
+  options:['visit','am visiting','visited','was visiting'], answer:1,
+  mis:{0:'Used present simple for a future arrangement', 2:'Used the past for the future', 3:'Used past progressive for the future'},
+  hint:'A fixed future arrangement → am / is / are + -ing.',
+  exp:'For an arrangement already made, use the present progressive: "I\'m visiting my cousins."'},
+ {id:'L3-4', lv:3, topic:'senses', dim:'meaning', type:'match',
+  prompt:'Match each beginning with the ending that makes sense.',
+  pairs:[['Your new perfume smells','like roses.'],['Your plan sounds','like a lot of fun.'],['This cake tastes','like honey and nuts.'],['In this photo, you look','like your mother.']],
+  hint:'Which sense do you use: nose, ears, mouth or eyes?',
+  exp:'smell like → nose (perfume), sound like → what you hear (a plan), taste like → flavor (cake), look like → appearance (photo).'},
+ {id:'L3-5', lv:3, topic:'futprog', dim:'meaning', type:'dialog',
+  chat:[['Friend','Can I call you at 6 o\'clock this evening?']],
+  prompt:'At 6, you will be in the middle of dinner. Complete: "Sorry, at 6 I ______ dinner with my family."',
+  options:['will be having','will having','have','had'], answer:0,
+  mis:{1:'Forgot "be" in the future progressive', 2:'Used present simple for an action in progress in the future', 3:'Used the past for the future'},
+  hint:'In progress at a future time → will + be + -ing.',
+  exp:'An action in progress at a time in the future → future progressive: will be having.'},
+ {id:'L3-6', lv:3, topic:'tooenough', dim:'meaning', type:'mc',
+  prompt:'Huda is 140 cm tall. The ride is only for people over 150 cm. Huda is ______ to go on the ride.',
+  options:['tall enough','not tall enough','too tall','enough tall'], answer:1,
+  mis:{0:'Mixed up "enough" and "not enough"', 2:'Mixed up "too" and "not enough"', 3:'Put enough before the adjective'},
+  hint:'She needs more height than she has.',
+  exp:'She is shorter than needed → not tall enough (enough comes after the adjective).'},
+
+ // ---------------- LEVEL 4 · Function Master ----------------
+ {id:'L4-1', lv:4, topic:'decide', dim:'function', type:'dialog',
+  chat:[['Mom','Oh no! I dropped the box of eggs!']],
+  prompt:'Choose the best reply.',
+  options:['Don\'t worry. I\'m going to help you clean it.','Don\'t worry. I\'ll help you clean it.','Don\'t worry. I help you clean it.','Don\'t worry. I\'m helping you clean it tomorrow.'],
+  answer:1, mis:{0:'Used going to for a quick decision', 2:'Used present simple for an offer', 3:'Used an arrangement for a quick offer'},
+  hint:'You decide to help at this moment.',
+  exp:'A decision or offer made at the moment of speaking uses will: "I\'ll help you."'},
+ {id:'L4-2', lv:4, topic:'imper', dim:'function', type:'dialog',
+  chat:[['Friend','I have a terrible headache.']],
+  prompt:'Give your friend advice with an imperative.',
+  options:['You drinks some water.','Drink some water and rest.','To drink some water and rest.','Drinking water and resting.'],
+  answer:1, mis:{0:'Added a subject and -s to an imperative', 2:'Added "to" to an imperative', 3:'Used -ing instead of an imperative'},
+  hint:'An imperative starts with the base verb.',
+  exp:'Imperatives use the base verb with no subject: "Drink some water and rest."'},
+ {id:'L4-3', lv:4, topic:'respond', dim:'function', type:'dialog',
+  chat:[['Friend','Why don\'t we watch a documentary tonight?']],
+  prompt:'You can\'t join tonight. Reply politely.',
+  options:['Great idea! Let\'s do it!','Sorry, I can\'t. I have to finish my homework.','Yes, why not! That sounds great!','How about watching a documentary?'],
+  answer:1, mis:{0:'Accepted instead of refusing', 2:'Accepted instead of refusing', 3:'Repeated the suggestion instead of replying'},
+  hint:'You need a polite way to say no.',
+  exp:'"Sorry, I can\'t. I have to …" refuses politely and gives a reason.'},
+ {id:'L4-4', lv:4, topic:'passive', dim:'function', type:'mc',
+  prompt:'You are writing a news report. You want to focus on the new hospital, not on the workers. Which sentence is best?',
+  options:['Workers built the new hospital in 2024.','The new hospital was built in 2024.','The new hospital built in 2024.','The new hospital was build in 2024.'],
+  answer:1, mis:{0:'Used active when the focus is the object', 2:'Forgot "be" in the passive', 3:'Used the base verb instead of the past participle'},
+  hint:'Use the passive to focus on what was done.',
+  exp:'The passive (was built) puts the hospital first, so the focus is on it, not on the workers.'},
+ {id:'L4-5', lv:4, topic:'tags', dim:'function', type:'mc',
+  prompt:'You think your new classmate is from Tabuk, but you want to check. What do you say?',
+  options:['Are you from Tabuk, aren\'t you?','You\'re from Tabuk, aren\'t you?','You\'re from Tabuk, don\'t you?','You\'re from Tabuk, are you?'],
+  answer:1, mis:{0:'Used a question before a tag', 2:'Used the wrong helping verb in the tag', 3:'Used a positive tag after a positive sentence'},
+  hint:'Positive sentence + negative tag with the same helping verb.',
+  exp:'Tag questions check information: "You\'re (are) from Tabuk, aren\'t you?"'},
+ {id:'L4-6', lv:4, topic:'ones', dim:'function', type:'dialog',
+  chat:[['Shop assistant','Which shoes would you like to try?']],
+  prompt:'Choose the best reply.',
+  options:['The white ones, please.','The white one, please.','The white, please.','White ones it, please.'],
+  answer:0, mis:{1:'Used "one" for a plural noun', 2:'Left out one/ones', 3:'Wrong word order'},
+  hint:'"shoes" is plural.',
+  exp:'ones replaces a plural noun: "the white ones" = the white shoes.'},
+
+ // ---------------- LEVEL 5 · Grammar Champion ----------------
+ {id:'L5-1', lv:5, topic:'pred', dim:'function', type:'order', ch:true,
+  prompt:'Ask your friend about her holiday plans using be going to. (One tile is extra.)',
+  tiles:['What','are','you','going','to','do','in the holiday?','will'], answer:[0,1,2,3,4,5,6],
+  hint:'Question with going to: What + are + you + going to + verb?',
+  exp:'What are you going to do in the holiday? — be goes before the subject in questions.'},
+ {id:'L5-2', lv:5, topic:'whose', dim:'function', type:'mc',
+  prompt:'You find a blue water bottle in the classroom. You want to find the owner. Ask:',
+  options:['Who\'s bottle is this?','Whose bottle is this?','Who bottle is this?','Whose is bottle this?'],
+  answer:1, mis:{0:'Confused who\'s (who is) with whose', 2:'Used who for owners', 3:'Wrong word order'},
+  hint:'Which word asks about the owner?',
+  exp:'Whose + noun asks about the owner: "Whose bottle is this?" (Who\'s = who is.)'},
+ {id:'L5-3', lv:5, topic:'plan', dim:'function', type:'dialog', ch:true,
+  chat:[['Friend','What are your plans for the summer?']],
+  prompt:'You haven\'t decided yet. Choose the best answer.',
+  options:['I\'m going to visit Turkey. I\'ve booked my flights.','I\'ll probably visit my grandparents in Jazan, but I\'m not sure.','I visit my grandparents in Jazan.','I\'m flying to Jazan at 9 a.m. on June 20th.'],
+  answer:1, mis:{0:'Used a decided plan when not sure', 2:'Used present simple for the future', 3:'Used a fixed arrangement when not sure'},
+  hint:'Not decided = will + probably/maybe.',
+  exp:'will + probably shows you are not sure. The other answers show decided plans or arrangements.'},
+ {id:'L5-4', lv:5, topic:'asas', dim:'form', type:'spot', ch:true,
+  prompt:'Tap the wrong word, then choose the correction.',
+  tokens:['My','new','phone','is','as','cheap','than','my','old','one.'], wrong:6,
+  fixes:['Change "than" to "as"','Change "as" to "more"','Change "cheap" to "cheaper"','Remove "new"'], fix:0,
+  hint:'as + adjective + ?',
+  exp:'The pattern is as + adjective + as: "as cheap as". Than goes with comparatives (cheaper than).'},
+ {id:'L5-5', lv:5, topic:'suggest', dim:'form', type:'spot', ch:true,
+  prompt:'Tap the wrong part, then choose the correction.',
+  tokens:['How about','to visit','the science fair','on Thursday?'], wrong:1,
+  fixes:['visit','visiting','visited','we visit'], fix:1,
+  hint:'How about + ?',
+  exp:'How about + verb-ing: "How about visiting the science fair on Thursday?"'},
+ {id:'L5-6', lv:5, topic:'compare', dim:'form', type:'sort', ch:true,
+  prompt:'Drag each sentence to Correct or Incorrect.', bins:['Correct','Incorrect'],
+  cards:[{t:'Today is not as hot as yesterday.', b:0, topic:'asas'},{t:'Our new classroom is more bright than the old one.', b:1, topic:'compare'},{t:'This is the most beautiful garden in our city.', b:0, topic:'compare'},{t:'Lina is the tallest than her sisters.', b:1, topic:'compare'}],
+  hint:'Short adjectives: -er / the -est. Long adjectives: more / the most. Don\'t mix them.',
+  exp:'"brighter than" (short adjective) and "the tallest of her sisters" or "taller than her sisters". The other two are correct.'},
+];
+
+/* Power-ups: extra targeted practice, one per topic (used when a student struggles) */
+const POWERUPS = {
+  pred:{prompt:'Which prediction is correct?', options:['I think it will be sunny tomorrow.','I think it wills be sunny tomorrow.','I think it will is sunny tomorrow.','I think it going to be sunny tomorrow.'], answer:0, exp:'will + base verb (be). With going to you need is: "it is going to be".'},
+  decide:{chat:[['Classmate','It\'s so cold in here!']], prompt:'Offer to help.', options:['I\'ll turn on the heater.','I\'m going to turning on the heater.','I turn on the heater.','I turned on the heater.'], answer:0, exp:'A quick decision or offer uses will: "I\'ll turn on the heater."'},
+  plan:{chat:[['Friend','Any plans for the weekend?']], prompt:'You have already paid for a cooking class on Saturday. Answer:', options:['Maybe I\'ll take a cooking class.','I\'m going to take a cooking class on Saturday.','I\'ll probably take a cooking class.','I take a cooking class.'], answer:1, exp:'A plan already decided (you paid) → be going to.'},
+  futprog:{prompt:'This time next week, we ______ in the desert camp.', options:['will camp','will be camping','are camp','will camping'], answer:1, exp:'An action in progress at a future time: will + be + camping.'},
+  arrange:{prompt:'Your dentist appointment is at 5 p.m. tomorrow. "I ______ the dentist at 5 tomorrow."', options:['see','am seeing','saw','seeing'], answer:1, exp:'A fixed arrangement with a time → present progressive: am seeing.'},
+  simprog:{prompt:'Listen! The baby ______.', options:['cries','is crying','cry','crying'], answer:1, exp:'"Listen!" shows it is happening now → present progressive.'},
+  suggest:{prompt:'______ go to the bookshop after lunch.', options:['Let\'s','How about','Why don\'t','Let\'s to'], answer:0, exp:'Let\'s + base verb: "Let\'s go …"'},
+  respond:{chat:[['Friend','How about making a short video for our project?']], prompt:'Accept the suggestion.', options:['Sorry, I can\'t.','That sounds great! Let\'s do it.','No, thanks. I\'m busy.','How about?'], answer:1, exp:'"That sounds great! Let\'s do it." accepts the suggestion.'},
+  tags:{prompt:'She can\'t drive, ______?', options:['can\'t she','can she','does she','isn\'t she'], answer:1, exp:'Negative sentence (can\'t) → positive tag with the same helping verb: can she?'},
+  passive:{prompt:'Thousands of photos ______ online every minute.', options:['are shared','share','is shared','are share'], answer:0, exp:'Plural subject + present passive: are + past participle (shared).'},
+  compare:{prompt:'Of all the planets, Jupiter is ______.', options:['bigger','the biggest','the most big','more big'], answer:1, exp:'Comparing one with all the others → superlative: the biggest.'},
+  asas:{prompt:'Both boxes weigh 3 kg. The green box is ______ the blue box.', options:['as heavy as','heavier than','not as heavy as','the heaviest'], answer:0, exp:'The same weight → as heavy as.'},
+  senses:{chat:[['Friend','Let\'s plant trees around the school!']], prompt:'Reply:', options:['That looks like a wonderful idea!','That sounds like a wonderful idea!','That tastes like a wonderful idea!','That smells a wonderful idea!'], answer:1, exp:'We use sound like for ideas we hear.'},
+  demo:{prompt:'(You are holding a pen.) "______ is my favorite pen."', options:['This','These','Those','That\'s'], answer:0, exp:'Near + one thing = this.'},
+  imper:{prompt:'Ask your classmate politely to close the door.', options:['Please close the door.','You closing the door.','To close the door, please.','Closes the door.'], answer:0, exp:'please + base verb is a polite imperative.'},
+  poss:{prompt:'This isn\'t your notebook. It\'s ______.', options:['my','mine','me','I'], answer:1, exp:'No noun after it → possessive pronoun: mine.'},
+  whose:{chat:[['Teacher','______ turn is it to read?'],['Student','It\'s Maryam\'s turn.']], prompt:'Complete the teacher\'s question.', options:['Who','Who\'s','Whose','Which\'s'], answer:2, exp:'Whose asks who something belongs to.'},
+  ones:{prompt:'I don\'t like the small cups. I prefer the big ______.', options:['one','ones','once','it'], answer:1, exp:'cups is plural → ones.'},
+  tooenough:{prompt:'Ali can\'t lift the box. It\'s ______.', options:['heavy enough','too heavy','enough heavy','too heavily'], answer:1, exp:'too heavy = more than he can lift.'},
+  article:{prompt:'She is ______ engineer.', options:['a','an','—','the an'], answer:1, exp:'engineer starts with a vowel sound → an.'},
+};
+
+/* ================= THE EVOLVING DRAGON (pure SVG, 6 stages) ================= */
+const PALETTES = {
+  pink:     {main:'#F6A5C8', dark:'#D9649A', belly:'#FFE4EF', wing:'#FBC9DF', name:'Rose'},
+  blue:     {main:'#9CCFF3', dark:'#4C96D2', belly:'#E4F4FF', wing:'#C7E6FB', name:'Sky'},
+  lavender: {main:'#C8B5F2', dark:'#8A68D6', belly:'#F2ECFF', wing:'#DDD0F8', name:'Lilac'},
+  mint:     {main:'#9EE2C8', dark:'#38A983', belly:'#E3FAF1', wing:'#C6F0DF', name:'Mint'},
+};
+let _dragonUid = 0;
+function dragonSVG(stage, color, extraClass){
+  const P = PALETTES[color] || PALETTES.pink, s = Math.max(0, Math.min(5, stage|0)), id = 'dg' + (++_dragonUid);
+  const headR = [34, 32, 30, 28, 27, 27][s], headY = [92, 86, 80, 74, 70, 68][s];
+  const bodyRx = [30, 33, 36, 39, 43, 45][s], bodyRy = [28, 32, 36, 40, 44, 46][s], bodyY = [138, 136, 134, 132, 130, 128][s];
+  const wingS = [0, 0.38, 0.58, 0.78, 1, 1.1][s], tailS = [0.45, 0.6, 0.75, 0.9, 1, 1.05][s];
+  const eyeR = [8, 7.5, 7, 6.4, 6, 6][s], eyeDx = headR * 0.38;
+  const gold = '#F4C14E';
+  let g = '';
+  g += `<defs>
+    <radialGradient id="${id}a" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFF6C9" stop-opacity=".95"/><stop offset="60%" stop-color="#FFE38A" stop-opacity=".35"/><stop offset="100%" stop-color="#FFE38A" stop-opacity="0"/></radialGradient>
+    <linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${P.main}"/><stop offset="100%" stop-color="${P.dark}" stop-opacity=".85"/></linearGradient>
+  </defs>`;
+  // aura & sparkles (legendary)
+  if (s === 5) {
+    g += `<circle cx="100" cy="112" r="96" fill="url(#${id}a)" class="dg-aura"/>`;
+    [[30,50,7],[168,44,6],[22,128,5],[178,120,7],[60,22,4],[140,20,5]].forEach(([x,y,r],i)=>{
+      g += `<path class="dg-spark" style="animation-delay:${i*0.35}s" d="M${x},${y-r*1.8} L${x+r*0.5},${y-r*0.5} L${x+r*1.8},${y} L${x+r*0.5},${y+r*0.5} L${x},${y+r*1.8} L${x-r*0.5},${y+r*0.5} L${x-r*1.8},${y} L${x-r*0.5},${y-r*0.5} Z" fill="${gold}"/>`;
+    });
+  }
+  // shadow
+  g += `<ellipse cx="100" cy="${bodyY + bodyRy + 6}" rx="${bodyRx + 10}" ry="7" fill="#000" opacity=".08"/>`;
+  // tail
+  g += `<g transform="translate(${100 + bodyRx * 0.7},${bodyY + bodyRy * 0.45}) scale(${tailS})">
+    <path d="M0,0 C22,6 38,-2 44,-20 C47,-30 56,-34 62,-26 C54,-24 54,-12 48,-2 C38,16 14,18 -4,12 Z" fill="${P.main}" stroke="${P.dark}" stroke-width="2.5" stroke-linejoin="round"/>
+    ${s >= 2 ? `<path d="M58,-30 L70,-40 L66,-24 Z" fill="${s===5?gold:P.dark}"/>` : ''}
+  </g>`;
+  // wings
+  if (wingS > 0) {
+    const wing = `<path d="M0,0 C18,-34 52,-58 86,-50 C76,-40 80,-30 72,-22 C66,-14 70,-4 58,0 C50,6 46,2 40,10 C30,14 14,10 0,12 Z" fill="${P.wing}" stroke="${P.dark}" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M8,4 C26,-14 46,-30 72,-40 M14,8 C34,-4 50,-12 66,-18" stroke="${P.dark}" stroke-width="1.6" fill="none" opacity=".55"/>
+      ${s === 5 ? `<circle cx="86" cy="-50" r="4" fill="${gold}"/>` : ''}`;
+    g += `<g class="dg-wingR" transform="translate(${100 + bodyRx * 0.45},${bodyY - bodyRy * 0.55}) scale(${wingS})">${wing}</g>`;
+    g += `<g class="dg-wingL" transform="translate(${100 - bodyRx * 0.45},${bodyY - bodyRy * 0.55}) scale(${-wingS},${wingS})">${wing}</g>`;
+  }
+  // body
+  g += `<ellipse cx="100" cy="${bodyY}" rx="${bodyRx}" ry="${bodyRy}" fill="url(#${id}b)" stroke="${P.dark}" stroke-width="2.5"/>`;
+  g += `<ellipse cx="100" cy="${bodyY + 6}" rx="${bodyRx * 0.62}" ry="${bodyRy * 0.72}" fill="${P.belly}"/>`;
+  if (s >= 3) for (let i = 0; i < 3 + (s - 3); i++) {
+    const yy = bodyY - bodyRy * 0.25 + i * (bodyRy * 0.28);
+    g += `<path d="M${100 - bodyRx * 0.42},${yy} Q100,${yy + 6} ${100 + bodyRx * 0.42},${yy}" stroke="${P.dark}" stroke-width="1.6" fill="none" opacity=".35"/>`;
+  }
+  // feet
+  g += `<ellipse cx="${100 - bodyRx * 0.5}" cy="${bodyY + bodyRy - 4}" rx="${10 + s}" ry="7" fill="${P.main}" stroke="${P.dark}" stroke-width="2.5"/>`;
+  g += `<ellipse cx="${100 + bodyRx * 0.5}" cy="${bodyY + bodyRy - 4}" rx="${10 + s}" ry="7" fill="${P.main}" stroke="${P.dark}" stroke-width="2.5"/>`;
+  // arms
+  g += `<ellipse cx="${100 - bodyRx * 0.72}" cy="${bodyY - 2}" rx="7" ry="11" transform="rotate(25 ${100 - bodyRx * 0.72} ${bodyY - 2})" fill="${P.main}" stroke="${P.dark}" stroke-width="2.5"/>`;
+  g += `<ellipse cx="${100 + bodyRx * 0.72}" cy="${bodyY - 2}" rx="7" ry="11" transform="rotate(-25 ${100 + bodyRx * 0.72} ${bodyY - 2})" fill="${P.main}" stroke="${P.dark}" stroke-width="2.5"/>`;
+  // baby: egg shell around the bottom
+  if (s === 0) {
+    g += `<path d="M58,${bodyY - 2} L68,${bodyY - 14} L78,${bodyY - 2} L90,${bodyY - 16} L100,${bodyY - 2} L112,${bodyY - 16} L122,${bodyY - 2} L132,${bodyY - 14} L142,${bodyY - 2} C146,${bodyY + 30} 128,${bodyY + 40} 100,${bodyY + 40} C72,${bodyY + 40} 54,${bodyY + 30} 58,${bodyY - 2} Z" fill="#FFFDF7" stroke="#E3D7C3" stroke-width="2.5" stroke-linejoin="round"/>`;
+    g += `<circle cx="80" cy="${bodyY + 18}" r="4" fill="${P.wing}"/><circle cx="118" cy="${bodyY + 24}" r="5" fill="${P.wing}"/><circle cx="104" cy="${bodyY + 10}" r="3" fill="${P.wing}"/>`;
+  }
+  // horns / spikes (behind head top)
+  if (s >= 2) {
+    const h = [0, 0, 10, 15, 19, 21][s], hc = s === 5 ? gold : P.belly;
+    g += `<path d="M${100 - headR * 0.55},${headY - headR * 0.7} Q${100 - headR * 0.75},${headY - headR - h} ${100 - headR * 0.9},${headY - headR - h * 0.9} Q${100 - headR * 0.4},${headY - headR - 2} ${100 - headR * 0.25},${headY - headR * 0.85} Z" fill="${hc}" stroke="${P.dark}" stroke-width="2.2" stroke-linejoin="round"/>`;
+    g += `<path d="M${100 + headR * 0.55},${headY - headR * 0.7} Q${100 + headR * 0.75},${headY - headR - h} ${100 + headR * 0.9},${headY - headR - h * 0.9} Q${100 + headR * 0.4},${headY - headR - 2} ${100 + headR * 0.25},${headY - headR * 0.85} Z" fill="${hc}" stroke="${P.dark}" stroke-width="2.2" stroke-linejoin="round"/>`;
+  }
+  if (s >= 3) g += `<path d="M92,${headY - headR + 2} L100,${headY - headR - 9} L108,${headY - headR + 2} Z" fill="${P.dark}"/>`;
+  // ears / frills
+  g += `<path d="M${100 - headR + 3},${headY - 4} L${100 - headR - 10},${headY - 14} L${100 - headR + 2},${headY + 8} Z" fill="${P.wing}" stroke="${P.dark}" stroke-width="2.2" stroke-linejoin="round"/>`;
+  g += `<path d="M${100 + headR - 3},${headY - 4} L${100 + headR + 10},${headY - 14} L${100 + headR - 2},${headY + 8} Z" fill="${P.wing}" stroke="${P.dark}" stroke-width="2.2" stroke-linejoin="round"/>`;
+  // head
+  g += `<circle cx="100" cy="${headY}" r="${headR}" fill="${P.main}" stroke="${P.dark}" stroke-width="2.5"/>`;
+  g += `<ellipse cx="100" cy="${headY + headR * 0.45}" rx="${headR * 0.62}" ry="${headR * 0.42}" fill="${P.belly}"/>`;
+  g += `<circle cx="94" cy="${headY + headR * 0.38}" r="1.8" fill="${P.dark}"/><circle cx="106" cy="${headY + headR * 0.38}" r="1.8" fill="${P.dark}"/>`;
+  // eyes
+  [-1, 1].forEach(d => {
+    const ex = 100 + d * eyeDx, ey = headY - 3;
+    g += `<g class="dg-eye"><ellipse cx="${ex}" cy="${ey}" rx="${eyeR}" ry="${eyeR * 1.15}" fill="#2B2440"/>
+      <circle cx="${ex + eyeR * 0.3}" cy="${ey - eyeR * 0.4}" r="${eyeR * 0.38}" fill="#fff"/><circle cx="${ex - eyeR * 0.35}" cy="${ey + eyeR * 0.35}" r="${eyeR * 0.18}" fill="#fff"/></g>`;
+    if (s >= 3) g += `<path d="M${ex - eyeR - 2},${ey - eyeR * 1.4 + (d < 0 ? 1 : 0)} Q${ex},${ey - eyeR * 1.9} ${ex + eyeR + 2},${ey - eyeR * 1.4 + (d > 0 ? 1 : 0)}" stroke="${P.dark}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+  });
+  // cheeks
+  if (s <= 3) {
+    g += `<ellipse cx="${100 - headR * 0.6}" cy="${headY + headR * 0.28}" rx="6" ry="3.6" fill="#FF8FB3" opacity=".55"/>`;
+    g += `<ellipse cx="${100 + headR * 0.6}" cy="${headY + headR * 0.28}" rx="6" ry="3.6" fill="#FF8FB3" opacity=".55"/>`;
+  }
+  // mouth
+  g += s <= 1
+    ? `<path d="M94,${headY + headR * 0.58} Q100,${headY + headR * 0.75} 106,${headY + headR * 0.58}" stroke="#2B2440" stroke-width="2.2" fill="#FF7FA6" stroke-linecap="round"/>`
+    : `<path d="M92,${headY + headR * 0.6} Q100,${headY + headR * 0.72} 108,${headY + headR * 0.6}" stroke="#2B2440" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+  // baby: shell hat
+  if (s === 0) g += `<path d="M82,${headY - headR + 6} L86,${headY - headR - 6} L92,${headY - headR + 0} L98,${headY - headR - 9} L104,${headY - headR - 1} L110,${headY - headR - 7} L116,${headY - headR + 4} C110,${headY - headR + 10} 90,${headY - headR + 10} 82,${headY - headR + 6} Z" fill="#FFFDF7" stroke="#E3D7C3" stroke-width="2"/>`;
+  // legendary crown
+  if (s === 5) g += `<path class="dg-crown" d="M84,${headY - headR - 2} L86,${headY - headR - 18} L93,${headY - headR - 9} L100,${headY - headR - 22} L107,${headY - headR - 9} L114,${headY - headR - 18} L116,${headY - headR - 2} Z" fill="${gold}" stroke="#C8901B" stroke-width="2" stroke-linejoin="round"/><circle cx="100" cy="${headY - headR - 8}" r="3" fill="#FF7FA6"/>`;
+  // scarf/medal for adult stages
+  if (s >= 4) g += `<circle cx="100" cy="${bodyY - bodyRy * 0.42}" r="7" fill="${gold}" stroke="#C8901B" stroke-width="2"/><path d="M96,${bodyY - bodyRy * 0.42 - 6} L100,${bodyY - bodyRy * 0.42 - 14} L104,${bodyY - bodyRy * 0.42 - 6}" stroke="${P.dark}" stroke-width="2" fill="none"/>`;
+  return `<svg class="dragon ${s === 5 ? 'dg-legend' : ''} ${extraClass || ''}" viewBox="-25 -12 250 228" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${STAGES[s]} dragon">${g}</svg>`;
+}
+
+/* ================= Grammar Evolution · app ================= */
+'use strict';
+const FB_CFG = {apiKey:'AIzaSyDDJM6DstXPXQJEoUqYOtYcglny44hkpqE', authDomain:'grammar-mastery-5c821.firebaseapp.com', databaseURL:'https://grammar-mastery-5c821-default-rtdb.europe-west1.firebasedatabase.app', projectId:'grammar-mastery-5c821', appId:'1:739211530671:web:2b1bc43dfff855fb369f5a'};
+const FB_V = '10.12.2';
+const CLASSES = ['A1', 'A2', 'A3'];
+const app = document.getElementById('app');
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS = {
+  get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} },
+  del(k){ try { localStorage.removeItem(k); } catch(e){} },
+};
+const QMAP = Object.fromEntries(QUESTIONS.map(q => [q.id, q]));
+const levelQs = lv => QUESTIONS.filter(q => q.lv === lv);
+const shuffle = (a, seed) => { const r = a.slice(); let x = seed || 7; for (let i = r.length - 1; i > 0; i--) { x = (x * 9301 + 49297) % 233280; const j = Math.floor(x / 233280 * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
+const hashStr = s => { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) | 0; return Math.abs(h) || 1; };
+const norm = s => String(s || '').toLowerCase().replace(/[’`]/g, "'").replace(/\s+/g, ' ').replace(/[.!?]+$/, '').trim();
+const fmtTime = sec => { sec = Math.max(0, sec | 0); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); };
+const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+function toast(t){ const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2200); }
+const DIMS = {form:'Form', meaning:'Meaning', function:'Function'};
+const MAX_SCORE = QUESTIONS.reduce((s, q) => s + LEVEL_PTS[q.lv] + (q.ch ? 5 : 0), 0);
+
+/* ---------------- Firebase ---------------- */
+function loadScript(u){ return new Promise((res, rej) => { const s = document.createElement('script'); s.src = u; s.onload = res; s.onerror = () => rej(new Error('Could not load the live connection. Check the internet.')); document.head.appendChild(s); }); }
+let FB = null;
+async function fbStart(appName){
+  if (FB) return FB;
+  for (const n of ['app', 'auth', 'database']) await loadScript(`https://www.gstatic.com/firebasejs/${FB_V}/firebase-${n}-compat.js`);
+  const a = firebase.initializeApp(FB_CFG, appName);
+  const auth = a.auth();
+  let u = await new Promise(r => { const un = auth.onAuthStateChanged(x => { un(); r(x); }); });
+  if (!u) u = (await auth.signInAnonymously()).user;
+  const db = a.database();
+  let off = 0; db.ref('.info/serverTimeOffset').on('value', s => off = s.val() || 0);
+  let online = true; db.ref('.info/connected').on('value', s => { online = !!s.val(); const el = document.getElementById('net'); if (el) el.hidden = online; });
+  FB = {db, uid: u.uid, now: () => Date.now() + off, TS: firebase.database.ServerValue.TIMESTAMP, online: () => online};
+  return FB;
+}
+const roomPath = pin => 'games/ge-' + pin;
+
+/* ---------------- shared analysis ---------------- */
+function scoreOf(st){
+  let s = 0;
+  for (const q of QUESTIONS) { const r = st.res && st.res[q.id]; if (!r) continue; const p = LEVEL_PTS[q.lv];
+    if (r.r === 1) s += p + (q.ch ? 5 : 0); else if (r.r === 0.5) s += p / 2; }
+  for (const k in (st.pu || {})) s += st.pu[k].r === 1 ? 5 : 2;
+  return Math.round(s);
+}
+function analyze(st){
+  const res = st.res || {}, add = (o, k, ok) => { o[k] = o[k] || [0, 0]; o[k][1]++; if (ok) o[k][0]++; };
+  const topic = {}, dim = {}, unit = {}, lesson = {}, mis = {}, wrongTopics = {};
+  let attempted = 0, correct = 0, second = 0, wrong = 0;
+  for (const q of QUESTIONS) {
+    const r = res[q.id]; if (!r) continue;
+    attempted++; if (r.r === 1) correct++; else wrong++; if (r.r === 0.5) second++;
+    add(dim, q.dim, r.r === 1);
+    const parts = (q.type === 'sort' && q.cards.some(c => c.topic)) ? q.cards.map((c, i) => ({t: c.topic, ok: r.p ? !!r.p[i] : r.r === 1})) : [{t: q.topic, ok: r.r === 1}];
+    for (const p of parts) { const T = TOPICS[p.t]; add(topic, p.t, p.ok); add(unit, T.u, p.ok); add(lesson, T.l, p.ok); if (!p.ok) wrongTopics[p.t] = (wrongTopics[p.t] || 0) + 1; }
+    if (r.r < 1 && r.m) mis[r.m] = (mis[r.m] || 0) + 1;
+  }
+  const pu = st.pu || {}; let puOk = 0, puN = 0; for (const k in pu) { puN++; if (pu[k].r === 1) puOk++; }
+  const fixed = second; // corrected after feedback
+  const tlist = Object.keys(topic).map(k => ({k, name: TOPICS[k].name, u: TOPICS[k].u, l: TOPICS[k].l, ok: topic[k][0], n: topic[k][1], p: pct(topic[k][0], topic[k][1])}));
+  const strengths = tlist.filter(t => t.p >= 80).sort((a, b) => b.p - a.p || b.n - a.n);
+  const weak = tlist.filter(t => t.p < 60).sort((a, b) => a.p - b.p || b.n - a.n);
+  const repeated = Object.keys(wrongTopics).filter(k => wrongTopics[k] >= 2);
+  return {attempted, correct, wrong, second, fixed, topic, tlist, dim, unit, lesson, mis, strengths, weak, repeated, puOk, puN, score: scoreOf(st), acc: pct(correct, attempted)};
+}
+function achieved(A){ return Math.round((A.correct + 0.5 * A.second) / QUESTIONS.length * 100); }
+function levelsDone(st){ return (st.lvDone || []).length; }
+function barRow(label, ok, n, cls, sub){
+  const p = pct(ok, n);
+  return `<div class="brow"><div>${esc(label)}${sub ? `<br><small>${esc(sub)}</small>` : ''}</div><div class="bar ${cls || (p >= 80 ? 'mint' : p >= 60 ? 'gold' : 'red')}"><i style="width:${n ? p : 0}%"></i></div><div>${n ? p + '%' : '—'}</div></div>`;
+}
+function reportHTML(st, opts){
+  opts = opts || {};
+  const A = analyze(st), stage = st.stage || 0;
+  const g = (o, k) => o[k] || [0, 0];
+  const mistakes = Object.entries(A.mis).sort((a, b) => b[1] - a[1]).slice(0, 4);
+  const steps = [];
+  A.weak.slice(0, 4).forEach(t => steps.push(`<b>${esc(t.name)}</b> (Unit ${t.u}): ${esc(TOPICS[t.k].tip)}`));
+  const midTopics = A.tlist.filter(t => t.p >= 60 && t.p < 80);
+  midTopics.slice(0, Math.max(0, 3 - steps.length)).forEach(t => steps.push(`<b>${esc(t.name)}</b>: almost there! ${esc(TOPICS[t.k].tip)}`));
+  if (steps.length < 3) steps.push('Write three sentences of your own about your future plans with <b>be going to</b>, <b>will</b> and the <b>future progressive</b>.');
+  if (steps.length < 3) steps.push('Describe two products you like in an advert style using the <b>passive</b> and <b>comparatives</b>.');
+  if (steps.length < 3) steps.push('Re-read the Form, Meaning and Function pages of Units 3 and 4 and make one example for each rule.');
+  const dimNames = Object.keys(DIMS);
+  const dimBest = dimNames.filter(d => g(A.dim, d)[1]).sort((a, b) => pct(...g(A.dim, b)) - pct(...g(A.dim, a)));
+  let insight = '';
+  if (!A.attempted) insight = 'No answers yet.';
+  else {
+    const weakDim = dimBest[dimBest.length - 1], strongDim = dimBest[0];
+    insight = `Your strongest area is <b>${DIMS[strongDim]}</b> (${pct(...g(A.dim, strongDim))}%)`;
+    if (weakDim && weakDim !== strongDim && pct(...g(A.dim, weakDim)) < 80) insight += ` and the area to work on is <b>${DIMS[weakDim]}</b> (${pct(...g(A.dim, weakDim))}%) — ${weakDim === 'form' ? 'check how each structure is built (verb forms, word order)' : weakDim === 'meaning' ? 'think about what each structure tells us (time, certainty, comparison)' : 'think about which structure fits the situation (offer, advice, plan, polite refusal)'}`;
+    insight += '. ';
+    if (A.second) insight += `You fixed <b>${A.second}</b> answer${A.second > 1 ? 's' : ''} after a hint — great persistence! `;
+    if (A.puN) insight += `In power-up practice you got <b>${A.puOk}/${A.puN}</b> right on the first try.`;
+  }
+  return `<div class="report">
+    <div class="hero" style="grid-template-columns:150px 1fr">
+      <div>${dragonSVG(stage, st.color || 'pink')}</div>
+      <div><span class="chip">${esc(opts.teacher ? 'Student report' : 'My achievement report')}</span>
+        <h2 class="title-big" style="margin-top:6px">${esc(st.name || 'Student')} <small class="muted" style="font-size:18px">· ${esc(st.cls || '')}</small></h2>
+        <p class="muted" style="margin:4px 0 0;font-weight:700">Dragon: ${esc(st.dname || '')} · ${STAGES[stage]} stage · Time: ${fmtTime(st.sec)} · ${st.done ? 'Completed all 5 levels' : 'Levels completed: ' + levelsDone(st) + '/5'}</p></div>
+    </div>
+    <div class="rep-grid" style="margin-top:14px">
+      <div class="stat"><b>${A.score}</b><small>Total score</small></div>
+      <div class="stat"><b>${achieved(A)}%</b><small>Percentage achieved</small></div>
+      <div class="stat"><b style="color:var(--mint)">${A.correct}</b><small>Correct (1st try)</small></div>
+      <div class="stat"><b style="color:var(--red)">${A.wrong}</b><small>Incorrect (1st try)</small></div>
+    </div>
+    <div class="two sec">
+      <div><h3>Units</h3>${barRow('Unit 3', ...g(A.unit, 3), 'blue', 'What Will Be, Will Be')}${barRow('Unit 4', ...g(A.unit, 4), 'blue', 'The Art of Advertising')}
+        <h3 style="margin-top:12px">Lessons</h3>${barRow('Grammar', ...g(A.lesson, 'G'))}${barRow('Form, Meaning & Function', ...g(A.lesson, 'FMF'))}</div>
+      <div><h3>Form · Meaning · Function</h3>${dimNames.map(d => barRow(DIMS[d], ...g(A.dim, d))).join('')}
+        <p class="muted" style="font-weight:700;font-size:13px">Form = how it is built · Meaning = what it means · Function = when we use it</p></div>
+    </div>
+    <div class="two sec">
+      <div><h3>💪 Strengths</h3>${A.strengths.length ? `<ul class="list">${A.strengths.slice(0, 6).map(t => `<li>${esc(t.name)} <span class="chip mint">${t.p}%</span></li>`).join('')}</ul>` : '<p class="muted">Keep going — strengths will appear here.</p>'}</div>
+      <div><h3>🎯 Areas for improvement</h3>${A.weak.length ? `<ul class="list">${A.weak.slice(0, 6).map(t => `<li>${esc(t.name)} <span class="chip red">${t.p}%</span></li>`).join('')}</ul>` : '<p class="muted">No weak areas found. Excellent!</p>'}</div>
+    </div>
+    <div class="sec"><h3>🔎 Learning insights</h3><p style="font-weight:600;line-height:1.5;margin:0">${insight}</p>
+      ${mistakes.length ? `<p style="font-weight:800;margin:10px 0 4px">Most common mistakes:</p><ul class="list">${mistakes.map(([m, n]) => `<li>${esc(m)}${n > 1 ? ` <span class="chip gray">×${n}</span>` : ''}</li>`).join('')}</ul>` : ''}</div>
+    <div class="sec"><h3>🚀 Next steps</h3><ol class="list">${steps.slice(0, 5).map(s => `<li>${s}</li>`).join('')}</ol></div>
+    ${opts.teacher ? `<div class="sec"><h3>All topics</h3>${A.tlist.sort((a, b) => a.u - b.u || a.p - b.p).map(t => barRow(t.name, t.ok, t.n, null, 'Unit ' + t.u + ' · ' + (t.l === 'G' ? 'Grammar' : 'FMF'))).join('')}</div>` : ''}
+  </div>`;
+}
+
+/* ---------------- drag & tap helper ---------------- */
+function dragKit(root, onDrop, onTap){
+  root.querySelectorAll('[data-drag]').forEach(el => {
+    el.addEventListener('pointerdown', e => {
+      if (el.hasAttribute('disabled')) return;
+      e.preventDefault();
+      const sx = e.clientX, sy = e.clientY; let ghost = null, hot = null;
+      try { el.setPointerCapture(e.pointerId); } catch(_){}
+      const move = ev => {
+        if (!ghost && Math.hypot(ev.clientX - sx, ev.clientY - sy) > 7) {
+          const r = el.getBoundingClientRect(); ghost = el.cloneNode(true); ghost.classList.add('dghost'); ghost.style.width = r.width + 'px';
+          document.body.appendChild(ghost); el.classList.add('dragging');
+        }
+        if (ghost) {
+          ghost.style.left = (ev.clientX - ghost.offsetWidth / 2) + 'px'; ghost.style.top = (ev.clientY - ghost.offsetHeight / 2) + 'px';
+          const t = document.elementFromPoint(ev.clientX, ev.clientY); const d = t && t.closest('[data-drop]');
+          if (hot && hot !== d) hot.classList.remove('hot'); if (d) d.classList.add('hot'); hot = d;
+        }
+      };
+      const up = ev => {
+        el.removeEventListener('pointermove', move); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up);
+        if (hot) hot.classList.remove('hot');
+        if (ghost) {
+          ghost.remove(); el.classList.remove('dragging');
+          const t = document.elementFromPoint(ev.clientX, ev.clientY); const d = t && t.closest('[data-drop]');
+          const overTile = t && t.closest('[data-drag]');
+          onDrop(el.dataset.drag, d ? d.dataset.drop : null, overTile && overTile !== el ? overTile.dataset.drag : null);
+        } else onTap(el.dataset.drag);
+      };
+      el.addEventListener('pointermove', move); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+    });
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onTap(el.dataset.drag); } });
+  });
+}
+
+/* ---------------- confetti ---------------- */
+function confetti(n){
+  const fx = document.getElementById('fx'), cols = ['#F27BB2', '#4C96D2', '#F4B73E', '#34B386', '#8A68D6', '#FFB3D1'];
+  for (let i = 0; i < (n || 80); i++) {
+    const c = document.createElement('i'); c.className = 'cf';
+    c.style.left = Math.random() * 100 + 'vw'; c.style.background = cols[i % cols.length];
+    c.style.animationDuration = (2 + Math.random() * 2) + 's'; c.style.animationDelay = Math.random() * .6 + 's';
+    c.style.transform = `rotate(${Math.random() * 360}deg)`; fx.appendChild(c); setTimeout(() => c.remove(), 4800);
+  }
+}
+
+/* =================================================================
+   STUDENT
+   ================================================================= */
+let S = null, pin = null, solo = false, saveT = null, cloudRef = null;
+const lsKey = () => 'ge-s-' + (solo ? 'solo' : pin);
+function save(){
+  LS.set(lsKey(), S);
+  if (solo || !cloudRef) return;
+  clearTimeout(saveT);
+  saveT = setTimeout(() => {
+    const A = analyze(S);
+    const data = {name: S.name, cls: S.cls, color: S.color, dname: S.dname, stage: S.stage, lv: S.lv, qi: S.qi, phase: S.phase, done: !!S.done,
+      res: S.res, pu: S.pu, lvDone: S.lvDone, sec: S.sec | 0, joined: S.joined, seen: FB.TS, score: A.score};
+    const clean = JSON.parse(JSON.stringify(data)); clean.seen = FB.TS;
+    cloudRef.set(clean).catch(() => {});
+  }, 350);
+}
+function newState(name, cls, color, dname){
+  return {v: 1, name, cls, color, dname, joined: Date.now(), lv: 1, qi: 0, stage: 0, phase: 'map', res: {}, pu: {}, puq: [], lvDone: [], sec: 0, done: false, cur: null};
+}
+let ticker = null;
+function startTicker(){
+  if (ticker) return;
+  ticker = setInterval(() => {
+    if (!S || S.done || document.hidden) return;
+    S.sec = (S.sec || 0) + 1;
+    const t = document.getElementById('tmr'); if (t) t.textContent = fmtTime(S.sec);
+    if (S.sec % 5 === 0) LS.set(lsKey(), S);
+    if (!solo && cloudRef && S.sec % 20 === 0) cloudRef.update({sec: S.sec, seen: FB.TS}).catch(() => {});
+  }, 1000);
+}
+
+async function studentBoot(p){
+  pin = p; solo = !p;
+  if (solo) { S = LS.get(lsKey()); return S ? route() : renderJoin(); }
+  app.innerHTML = `<div class="wrap"><div class="card" style="text-align:center"><div style="width:160px;margin:0 auto" class="idle">${dragonSVG(0, 'pink')}</div><h2>Connecting to your class…</h2></div></div>`;
+  try {
+    await fbStart('ge-student');
+    const meta = (await FB.db.ref(roomPath(pin) + '/meta').once('value')).val();
+    if (!meta) { app.innerHTML = `<div class="wrap"><div class="card"><h2>Session not found</h2><p class="muted">Check the link or the PIN with your teacher.</p><a class="btn" href="#">Back</a></div></div>`; return; }
+    cloudRef = FB.db.ref(roomPath(pin) + '/players/' + FB.uid);
+    const cloud = (await cloudRef.once('value')).val();
+    const local = LS.get(lsKey());
+    if (cloud && cloud.name) {
+      S = Object.assign(newState(cloud.name, cloud.cls, cloud.color, cloud.dname), local && local.name === cloud.name ? local : {}, {res: cloud.res || {}, pu: cloud.pu || {}, lvDone: cloud.lvDone || [], stage: cloud.stage || 0, lv: cloud.lv || 1, qi: cloud.qi || 0, done: !!cloud.done, sec: Math.max(cloud.sec || 0, (local && local.sec) || 0), joined: cloud.joined});
+    } else S = null;
+    S ? route() : renderJoin();
+  } catch (e) {
+    app.innerHTML = `<div class="wrap"><div class="card"><h2>Can't connect right now</h2><p class="muted">${esc(e.message)}</p><div class="row"><button class="btn" onclick="location.reload()">Try again</button><a class="btn ghost" href="#">Practice offline</a></div></div></div>`;
+  }
+}
+
+function renderJoin(){
+  let color = 'pink';
+  app.innerHTML = `<div class="wrap">
+    <div class="card">
+      <div class="hero">
+        <div class="idle" id="jdg">${dragonSVG(0, color)}</div>
+        <div>
+          <span class="chip">${solo ? 'Practice mode' : 'Live class · PIN ' + esc(pin)}</span>
+          <h1 class="title-big" style="margin:8px 0 6px">Grammar Evolution</h1>
+          <p class="muted" style="font-weight:700;margin:0 0 6px">Units 3 & 4 revision · Mega Goal 1</p>
+          <p style="font-weight:600;line-height:1.5;margin:0">Hatch your baby dragon and help it grow! Each level you complete makes it evolve. Five levels → a legendary dragon. 🐉✨</p>
+        </div>
+      </div>
+      <div style="margin-top:18px">
+        <label class="field"><span>Your name</span><input id="nm" maxlength="40" autocomplete="off" placeholder="First and last name"></label>
+        <label class="field"><span>Your class</span><select id="cl"><option value="">Choose…</option>${CLASSES.map(c => `<option>${c}</option>`).join('')}</select></label>
+        <div class="field"><span>Choose your dragon's color</span><div class="swatches">${Object.keys(PALETTES).map(k => `<button class="sw ${k === color ? 'on' : ''}" data-c="${k}">${dragonSVG(1, k)}<small>${PALETTES[k].name}</small></button>`).join('')}</div></div>
+        <label class="field"><span>Name your dragon</span><input id="dn" maxlength="20" autocomplete="off" placeholder="e.g. Sparkle"></label>
+        ${solo ? '<p class="note">Practice mode: your teacher won\'t see these results. Ask for the class link to join a live session.</p>' : ''}
+        <div class="actions"><button class="btn" id="go" disabled>Hatch my dragon 🥚</button></div>
+      </div>
+    </div></div>`;
+  const nm = document.getElementById('nm'), cl = document.getElementById('cl'), dn = document.getElementById('dn'), go = document.getElementById('go');
+  const chk = () => go.disabled = !(nm.value.trim().length >= 2 && cl.value && dn.value.trim());
+  [nm, cl, dn].forEach(el => el.addEventListener('input', chk)); cl.addEventListener('change', chk);
+  app.querySelectorAll('.sw').forEach(b => b.onclick = () => { color = b.dataset.c; app.querySelectorAll('.sw').forEach(x => x.classList.toggle('on', x === b)); document.getElementById('jdg').innerHTML = dragonSVG(0, color); });
+  go.onclick = () => {
+    S = newState(nm.value.trim().replace(/\s+/g, ' '), cl.value, color, dn.value.trim());
+    save(); route();
+  };
+}
+
+function route(){
+  startTicker();
+  if (S.done) return renderReport();
+  if (S.phase === 'q') return renderQ();
+  if (S.phase === 'pu') return renderQ(true);
+  if (S.phase === 'puIntro') return renderPuIntro();
+  if (S.phase === 'evolve') return renderEvolve();
+  renderMap();
+}
+
+function topbar(extra){
+  const A = analyze(S);
+  return `<div class="topbar">
+    <div class="mini">${dragonSVG(S.stage, S.color)}</div>
+    <div><div class="fred" style="font-size:17px">${esc(S.dname)}</div><div class="muted" style="font-weight:800;font-size:12px">${STAGES[S.stage]} · ${esc(S.name)}</div></div>
+    <div class="spacer"></div>${extra || ''}
+    <span class="pill">⭐ ${A.score}</span><span class="pill">⏱ <span id="tmr">${fmtTime(S.sec)}</span></span>
+    <span class="chip red" id="net" hidden>offline – saving on this device</span>
+  </div>`;
+}
+
+function renderMap(){
+  S.phase = 'map'; save();
+  const A = analyze(S);
+  app.innerHTML = `<div class="wrap">${topbar()}
+    <div class="card"><div class="hero">
+      <div class="idle">${dragonSVG(S.stage, S.color)}</div>
+      <div><span class="chip blue">Stage ${S.stage + 1} of 6 · ${STAGES[S.stage]}</span>
+        <h1 class="title-big" style="margin:8px 0 6px">${esc(S.dname)}'s journey</h1>
+        <p style="font-weight:600;margin:0 0 12px">Complete a level to make ${esc(S.dname)} evolve. You need at least ${PASS_MIN} of 6 right to pass a level — wrong answers come with hints and a second try.</p>
+        <div class="bar"><i style="width:${pct(A.attempted, QUESTIONS.length)}%"></i></div>
+        <p class="muted" style="font-weight:800;font-size:13px;margin:6px 0 0">${A.attempted}/${QUESTIONS.length} questions · ${levelsDone(S)}/5 levels</p>
+      </div></div></div>
+    <div class="map">${LEVELS.map(L => {
+      const done = S.lvDone.includes(L.n), cur = L.n === S.lv && !done, locked = L.n > S.lv;
+      return `<div class="node ${done ? 'done' : ''} ${cur ? 'cur' : ''} ${locked ? 'locked' : ''}">
+        <div class="ic">${locked ? '🔒' : L.icon}</div>
+        <div style="flex:1"><div class="fred" style="font-size:19px">Level ${L.n} · ${L.title}</div><div class="muted" style="font-weight:700;font-size:14px">${L.mission}</div></div>
+        ${done ? `<span class="chip mint">✓ ${L.badge}</span>` : cur ? `<button class="btn sm" id="play">${S.qi ? 'Continue' : 'Start'} ▶</button>` : ''}
+      </div>`; }).join('')}</div></div>`;
+  const b = document.getElementById('play');
+  if (b) b.onclick = () => { S.phase = 'q'; S.cur = null; save(); renderQ(); };
+}
+
+/* ----- question rendering ----- */
+function currentQ(isPu){
+  if (isPu) { const t = S.puq[0]; return t ? Object.assign({id: 'PU-' + t, lv: S.lv, topic: t, dim: '', type: POWERUPS[t].chat ? 'dialog' : 'mc', pu: true}, POWERUPS[t]) : null; }
+  return levelQs(S.lv)[S.qi];
+}
+function qTags(q){
+  const T = TOPICS[q.topic];
+  return `<div class="qtags"><span class="chip blue">Unit ${T.u}</span><span class="chip">${T.l === 'G' ? 'Grammar' : 'Form, Meaning & Function'}</span>${q.dim ? `<span class="chip gray">${DIMS[q.dim]}</span>` : ''}${q.ch ? '<span class="chip gold">★ Challenge +5</span>' : ''}${q.pu ? '<span class="chip gold">⚡ Power-up</span>' : ''}</div>`;
+}
+let A_ = null; // current answer being built
+function renderQ(isPu){
+  const q = currentQ(isPu);
+  if (!q) return isPu ? finishPowerups() : endLevel();
+  if (!S.cur || S.cur.id !== q.id) { S.cur = {id: q.id, tries: 0, dis: [], done: false}; save(); }
+  const L = LEVELS[S.lv - 1], qs = levelQs(S.lv);
+  const dots = isPu ? '' : `<div class="dots">${qs.map((x, i) => { const r = S.res[x.id]; return `<span class="dot ${r ? (r.r === 1 ? 'ok' : r.r === 0.5 ? 'half' : 'no') : i === S.qi ? 'cur' : ''}"></span>`; }).join('')}</div>`;
+  app.innerHTML = `<div class="wrap">${topbar()}
+    <div class="row" style="margin-bottom:10px"><span class="chip">${isPu ? '⚡ Power-up practice' : `${L.icon} Level ${L.n} · ${L.title}`}</span><span class="muted" style="font-weight:800">${isPu ? `${S.puq.length} left` : `Question ${S.qi + 1} of 6`}</span><div class="spacer"></div>${dots}</div>
+    <div class="qcard" id="qc">${qTags(q)}<div id="qbody"></div><div id="fb"></div><div class="actions" id="acts"></div></div></div>`;
+  A_ = {};
+  drawBody(q);
+  if (S.cur.done) showFinal(q);
+  else drawActions(q);
+}
+function drawActions(q){
+  document.getElementById('acts').innerHTML = `<button class="btn" id="chk" disabled>Check ✓</button>`;
+  document.getElementById('chk').onclick = () => check(q);
+  readyCheck(q);
+}
+function readyCheck(q){
+  const b = document.getElementById('chk'); if (!b) return;
+  let ok = false;
+  if (q.type === 'mc' || q.type === 'dialog') ok = A_.i != null;
+  else if (q.type === 'fill') ok = !!(A_.text && A_.text.trim());
+  else if (q.type === 'order') ok = (A_.seq || []).length > 0;
+  else if (q.type === 'match') ok = Object.keys(A_.m || {}).length === q.pairs.length;
+  else if (q.type === 'sort') ok = Object.keys(A_.b || {}).length === q.cards.length;
+  else if (q.type === 'spot') ok = A_.t != null && (!q.fixes || A_.f != null);
+  b.disabled = !ok;
+}
+function drawBody(q){
+  const body = document.getElementById('qbody'), cur = S.cur, seed = hashStr(S.name + q.id);
+  let h = '';
+  if (q.chat) h += `<div class="chat">${q.chat.map(([w, t], i) => `<div class="bubble ${i % 2 ? 'me' : ''}"><b>${esc(w)}</b>${esc(t)}</div>`).join('')}</div>`;
+  h += `<div class="qprompt">${esc(q.prompt)}</div>`;
+  if (q.type === 'mc' || q.type === 'dialog') {
+    h += `<div class="opts">${q.options.map((o, i) => `<button class="opt" data-i="${i}" ${cur.dis.includes(i) || cur.done ? 'disabled' : ''}><span class="k">${'ABCD'[i]}</span><span>${esc(o)}</span></button>`).join('')}</div>`;
+    body.innerHTML = h;
+    body.querySelectorAll('.opt').forEach(b => b.onclick = () => { if (cur.done) return; A_.i = +b.dataset.i; body.querySelectorAll('.opt').forEach(x => x.classList.toggle('sel', x === b)); readyCheck(q); });
+  } else if (q.type === 'fill') {
+    h += `<div class="fillsent">${esc(q.sentence).replace('______', '<span style="color:var(--pink)">______</span>')}</div><input class="fillin" id="fi" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type your answer…" ${cur.done ? 'disabled' : ''}>`;
+    body.innerHTML = h;
+    const fi = document.getElementById('fi');
+    fi.oninput = () => { A_.text = fi.value; readyCheck(q); };
+    fi.onkeydown = e => { if (e.key === 'Enter' && !document.getElementById('chk').disabled) check(q); };
+  } else if (q.type === 'order') {
+    A_.seq = A_.seq || [];
+    const order = shuffle(q.tiles.map((_, i) => i), seed);
+    const paint = () => {
+      const zone = A_.seq.map(i => `<span class="tile" tabindex="0" data-drag="${i}">${esc(q.tiles[i])}</span>`).join('') || '<span class="ph">Drag or tap the words to build the sentence…</span>';
+      const pool = order.filter(i => !A_.seq.includes(i)).map(i => `<span class="tile" tabindex="0" data-drag="${i}">${esc(q.tiles[i])}</span>`).join('');
+      body.innerHTML = h + `<div class="zone" data-drop="zone">${zone}</div><div class="pool" data-drop="pool">${pool}</div>`;
+      if (cur.done) return;
+      dragKit(body, (id, drop, over) => {
+        id = +id; const inZ = A_.seq.includes(id);
+        if (drop === 'zone') { A_.seq = A_.seq.filter(x => x !== id); if (over != null && A_.seq.includes(+over)) A_.seq.splice(A_.seq.indexOf(+over), 0, id); else A_.seq.push(id); }
+        else if (drop === 'pool' && inZ) A_.seq = A_.seq.filter(x => x !== id);
+        paint(); readyCheck(q);
+      }, id => { id = +id; A_.seq = A_.seq.includes(id) ? A_.seq.filter(x => x !== id) : A_.seq.concat(id); paint(); readyCheck(q); });
+    };
+    paint();
+  } else if (q.type === 'match') {
+    A_.m = A_.m || {}; // left index -> right index
+    const rights = shuffle(q.pairs.map((_, i) => i), seed);
+    const paint = () => {
+      const pairIdx = {}; Object.keys(A_.m).forEach((l, k) => pairIdx[l] = k);
+      const rightOf = {}; Object.entries(A_.m).forEach(([l, r]) => rightOf[r] = l);
+      body.innerHTML = h + `<p class="muted" style="font-weight:700;margin:-6px 0 10px">Tap a box on the left, then its partner on the right (or drag it across).</p><div class="match">${q.pairs.map((p, i) => {
+        const r = rights[i];
+        return `<span class="tile ${A_.sel === i ? 'sel' : ''} ${A_.m[i] != null ? 'pair-' + pairIdx[i] : ''}" tabindex="0" data-drag="L${i}">${esc(p[0])}</span>
+                <span class="tile ${rightOf[r] != null ? 'pair-' + pairIdx[rightOf[r]] : ''}" tabindex="0" data-drag="R${r}" data-drop="R${r}">${esc(q.pairs[r][1])}</span>`; }).join('')}</div>`;
+      if (cur.done) return;
+      const link = (l, r) => { Object.keys(A_.m).forEach(k => { if (A_.m[k] === r) delete A_.m[k]; }); A_.m[l] = r; A_.sel = null; };
+      dragKit(body, (id, drop) => { if (id[0] === 'L' && drop && drop[0] === 'R') link(+id.slice(1), +drop.slice(1)); paint(); readyCheck(q); },
+        id => { const n = +id.slice(1);
+          if (id[0] === 'L') { if (A_.m[n] != null) { delete A_.m[n]; A_.sel = n; } else A_.sel = A_.sel === n ? null : n; }
+          else if (A_.sel != null) link(A_.sel, n);
+          paint(); readyCheck(q); });
+    };
+    paint();
+  } else if (q.type === 'sort') {
+    A_.b = A_.b || {};
+    const order = shuffle(q.cards.map((_, i) => i), seed);
+    const paint = () => {
+      const tile = i => `<span class="tile ${A_.sel === i ? 'sel' : ''}" tabindex="0" data-drag="${i}">${esc(q.cards[i].t)}</span>`;
+      body.innerHTML = h + `<div class="pool" data-drop="pool">${order.filter(i => A_.b[i] == null).map(tile).join('') || '<span class="muted" style="font-weight:700">All placed! Tap a card to move it back.</span>'}</div>
+        <div class="bins">${q.bins.map((b, bi) => `<div class="bin" data-drop="${bi}"><h4>${esc(b)}</h4>${order.filter(i => A_.b[i] === bi).map(tile).join('')}</div>`).join('')}</div>`;
+      if (cur.done) return;
+      body.querySelectorAll('.bin').forEach(bn => bn.onclick = e => { if (e.target.closest('.tile')) return; if (A_.sel != null) { A_.b[A_.sel] = +bn.dataset.drop; A_.sel = null; paint(); readyCheck(q); } });
+      dragKit(body, (id, drop) => { id = +id; if (drop === 'pool') delete A_.b[id]; else if (drop != null) A_.b[id] = +drop; A_.sel = null; paint(); readyCheck(q); },
+        id => { id = +id; if (A_.b[id] != null) { delete A_.b[id]; A_.sel = null; } else A_.sel = A_.sel === id ? null : id; paint(); readyCheck(q); });
+    };
+    paint();
+  } else if (q.type === 'spot') {
+    const paint = () => {
+      body.innerHTML = h + `<div style="margin-bottom:12px">${q.tokens.map((t, i) => `<button class="tok ${A_.t === i ? 'sel' : ''}" data-t="${i}" ${cur.done ? 'disabled' : ''}>${esc(t)}</button>`).join(' ')}</div>` +
+        (q.fixes ? `<p style="font-weight:800;margin:6px 0">Correct it:</p><div class="opts">${q.fixes.map((f, i) => `<button class="opt ${A_.f === i ? 'sel' : ''}" data-f="${i}" ${cur.done ? 'disabled' : ''}><span class="k">${'ABCD'[i]}</span><span>${esc(f)}</span></button>`).join('')}</div>` : '');
+      if (cur.done) return;
+      body.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { A_.t = +b.dataset.t; paint(); readyCheck(q); });
+      body.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { A_.f = +b.dataset.f; paint(); readyCheck(q); });
+    };
+    paint();
+  }
+}
+function evaluate(q){
+  // returns {ok, given, m, p}
+  if (q.type === 'mc' || q.type === 'dialog') return {ok: A_.i === q.answer, given: q.options[A_.i], m: q.mis && q.mis[A_.i]};
+  if (q.type === 'fill') { const v = norm(A_.text); return {ok: q.accept.some(a => norm(a) === v), given: A_.text.trim()}; }
+  if (q.type === 'order') { const s = A_.seq.map(i => q.tiles[i]).join(' '); return {ok: A_.seq.join(',') === q.answer.join(','), given: s}; }
+  if (q.type === 'match') { const p = q.pairs.map((_, i) => A_.m[i] === i ? 1 : 0); return {ok: p.every(Boolean), p, given: q.pairs.map((x, i) => x[0] + ' → ' + (q.pairs[A_.m[i]] || ['', '?'])[1]).join(' | ')}; }
+  if (q.type === 'sort') { const p = q.cards.map((c, i) => A_.b[i] === c.b ? 1 : 0); return {ok: p.every(Boolean), p, given: q.cards.filter((c, i) => !p[i]).map(c => c.t).join(' | ') || 'all correct'}; }
+  if (q.type === 'spot') { const ok = A_.t === q.wrong && (!q.fixes || A_.f === q.fix); return {ok, given: q.tokens[A_.t] + (q.fixes ? ' / ' + q.fixes[A_.f] : ''), m: A_.t !== q.wrong ? 'Did not find the mistake in: "' + q.tokens.join(' ') + '"' : (q.fixes && A_.f !== q.fix ? 'Found the mistake but chose the wrong correction' : null)}; }
+  return {ok: false};
+}
+function check(q){
+  const cur = S.cur, ev = evaluate(q), qc = document.getElementById('qc');
+  cur.tries++;
+  if (q.pu) {
+    if (cur.tries === 1) S.pu[q.topic] = {r: ev.ok ? 1 : 0, a1: ev.given};
+    if (ev.ok || cur.tries >= 2) { cur.done = true; cur.ok = ev.ok; cur.last = A_; save(); return showFinal(q, ev.ok); }
+    cur.dis.push(A_.i); A_.i = null; save(); qc.classList.remove('shake'); void qc.offsetWidth; qc.classList.add('shake');
+    drawBody(q); return showTry(q);
+  }
+  if (cur.tries === 1) {
+    cur.a1 = ev.given; cur.m = ev.m || null; cur.p = ev.p || null;
+    if (ev.ok) { S.res[q.id] = {r: 1, a1: ev.given}; cur.done = true; cur.ok = true; cur.last = A_; save(); confetti(24); return showFinal(q, true); }
+    if (q.type === 'mc' || q.type === 'dialog') cur.dis.push(A_.i);
+    save(); qc.classList.remove('shake'); void qc.offsetWidth; qc.classList.add('shake');
+    // keep correct parts for drag types, clear the rest
+    if (q.type === 'match') Object.keys(A_.m).forEach(l => { if (A_.m[l] !== +l) delete A_.m[l]; });
+    if (q.type === 'sort') Object.keys(A_.b).forEach(i => { if (A_.b[i] !== q.cards[i].b) delete A_.b[i]; });
+    if (q.type === 'mc' || q.type === 'dialog') A_.i = null;
+    if (q.type === 'spot') { A_.t = null; A_.f = null; }
+    if (q.type === 'order') A_.seq = [];
+    drawBody(q); if (q.type === 'fill') { const fi = document.getElementById('fi'); fi.value = A_.text || ''; }
+    return showTry(q);
+  }
+  const r = {r: ev.ok ? 0.5 : 0, a1: cur.a1, a2: ev.given};
+  if (cur.m) r.m = cur.m; if (cur.p) r.p = cur.p;
+  if (!r.m && !ev.ok) r.m = 'Mistake with ' + TOPICS[q.topic].name.toLowerCase();
+  else if (!r.m) r.m = 'First try: ' + TOPICS[q.topic].name.toLowerCase();
+  S.res[q.id] = r; cur.done = true; cur.ok = ev.ok; cur.last = A_; save();
+  showFinal(q, ev.ok);
+}
+function showTry(q){
+  document.getElementById('fb').innerHTML = `<div class="fb try"><div class="em">💡</div><div><h3>Not quite — try once more!</h3><p><b>Hint:</b> ${esc(q.hint || TOPICS[q.topic].tip)}</p></div></div>`;
+  drawActions(q);
+}
+function answerText(q){
+  if (q.type === 'mc' || q.type === 'dialog') return q.options[q.answer];
+  if (q.type === 'fill') return q.accept[0];
+  if (q.type === 'order') return q.answer.map(i => q.tiles[i]).join(' ');
+  if (q.type === 'match') return q.pairs.map(p => p[0] + ' → ' + p[1]).join(' · ');
+  if (q.type === 'sort') return q.bins.map((b, bi) => b + ': ' + q.cards.filter(c => c.b === bi).map(c => c.t).join(' / ')).join('  ·  ');
+  if (q.type === 'spot') return '"' + q.tokens[q.wrong] + '"' + (q.fixes ? ' → ' + q.fixes[q.fix] : '');
+}
+function showFinal(q, ok){
+  const cur = S.cur; if (ok == null) ok = cur.ok;
+  // mark the body
+  if (q.type === 'mc' || q.type === 'dialog') document.querySelectorAll('.opt').forEach(b => { const i = +b.dataset.i; b.disabled = true; if (i === q.answer) b.classList.add('right'); else if (cur.dis.includes(i) || (cur.last && cur.last.i === i)) b.classList.add('wrong'); });
+  if (q.type === 'spot') document.querySelectorAll('.tok').forEach(b => { b.disabled = true; b.classList.remove('sel'); if (+b.dataset.t === q.wrong) b.classList.add('right'); else if (cur.last && cur.last.t === +b.dataset.t) b.classList.add('wrong'); });
+  const firstTry = cur.tries === 1 && ok;
+  const pts = q.pu ? (firstTry ? 5 : 2) : (firstTry ? LEVEL_PTS[q.lv] + (q.ch ? 5 : 0) : ok ? LEVEL_PTS[q.lv] / 2 : 0);
+  const head = ok ? (firstTry ? ['🎉', 'Correct!', 'ok'] : ['👏', 'You fixed it!', 'ok']) : ['📘', 'Let\'s learn from this one', 'no'];
+  document.getElementById('fb').innerHTML = `<div class="fb ${head[2]}"><div class="em">${head[0]}</div><div><h3>${head[1]} ${pts ? `<span class="chip gold">+${pts}</span>` : ''}</h3>
+    ${!ok ? `<p><b>Answer:</b> ${esc(answerText(q))}</p>` : ''}<p>${esc(q.exp)}</p></div></div>`;
+  document.getElementById('acts').innerHTML = `<button class="btn blue" id="nx">Next ➜</button>`;
+  document.getElementById('nx').onclick = () => {
+    if (q.pu) { S.puq.shift(); S.cur = null; save(); return renderQ(true); }
+    S.qi++; S.cur = null; save();
+    if (S.qi >= 6) endLevel(); else renderQ();
+  };
+}
+
+/* ----- level end, power-ups, evolution ----- */
+function endLevel(){
+  const qs = levelQs(S.lv), passed = qs.filter(q => S.res[q.id] && S.res[q.id].r > 0).length >= PASS_MIN;
+  const A = analyze(S), missed = new Set();
+  qs.forEach(q => { const r = S.res[q.id]; if (!r || r.r === 1) return;
+    if (q.type === 'sort' && r.p && q.cards.some(c => c.topic)) q.cards.forEach((c, i) => { if (!r.p[i]) missed.add(c.topic); }); else missed.add(q.topic); });
+  let need = [...missed].filter(t => !S.pu[t]);
+  if (passed) need = need.filter(t => A.repeated.includes(t));
+  S.puq = need.slice(0, passed ? 2 : 4);
+  S.lastPass = passed;
+  if (S.puq.length) { S.phase = 'puIntro'; save(); return renderPuIntro(); }
+  S.phase = 'evolve'; save(); renderEvolve();
+}
+function renderPuIntro(){
+  app.innerHTML = `<div class="wrap">${topbar()}<div class="card" style="text-align:center">
+    <div style="font-size:54px">⚡</div><h2 class="title-big">Power-up time!</h2>
+    <p style="font-weight:700;line-height:1.5;max-width:560px;margin:10px auto">${S.lastPass ? `Great work finishing Level ${S.lv}! Your dragon needs a little extra power on ${S.puq.length === 1 ? 'one topic' : 'two topics'} you missed more than once.` : `You need ${PASS_MIN} correct answers to pass Level ${S.lv}. Complete these short power-ups on the topics you missed — then ${esc(S.dname)} can evolve!`}</p>
+    <div class="row" style="justify-content:center;margin:12px 0">${S.puq.map(t => `<span class="chip blue">${esc(TOPICS[t].name)}</span>`).join('')}</div>
+    <div class="note" style="max-width:560px;margin:10px auto;text-align:left">📖 Quick reminder: ${S.puq.map(t => esc(TOPICS[t].tip)).join('<br>📖 ')}</div>
+    <button class="btn" id="go">Start power-ups ⚡</button></div></div>`;
+  document.getElementById('go').onclick = () => { S.phase = 'pu'; S.cur = null; save(); renderQ(true); };
+}
+function finishPowerups(){ S.phase = 'evolve'; save(); renderEvolve(); }
+function renderEvolve(){
+  const from = S.stage, to = Math.min(5, S.lv), L = LEVELS[S.lv - 1];
+  const ov = document.createElement('div'); ov.className = 'overlay';
+  ov.innerHTML = `<div class="evo"><span class="chip gold">${L.icon} Level ${L.n} complete · ${L.badge}</span>
+    <div class="stage"><div class="old">${dragonSVG(from, S.color)}</div><div class="new">${dragonSVG(to, S.color)}</div><div class="flash"></div></div>
+    <div class="msg"><h2 class="title-big">${esc(S.dname)} evolved!</h2><p style="font-weight:800" class="muted">${STAGES[from]} → <span style="color:var(--pink)">${STAGES[to]}</span></p>
+    <button class="btn" id="ok">${S.lv >= 5 ? 'See my report 📜' : 'Continue my journey ➜'}</button></div></div>`;
+  app.innerHTML = `<div class="wrap">${topbar()}</div>`; document.body.appendChild(ov);
+  requestAnimationFrame(() => setTimeout(() => ov.querySelector('.evo').classList.add('go'), 300));
+  setTimeout(() => confetti(to === 5 ? 160 : 90), 1700);
+  ov.querySelector('#ok').onclick = () => {
+    ov.remove();
+    S.stage = to; if (!S.lvDone.includes(S.lv)) S.lvDone.push(S.lv);
+    if (S.lv >= 5) { S.done = true; S.phase = 'report'; save(); return renderReport(); }
+    S.lv++; S.qi = 0; S.cur = null; S.phase = 'map'; save(); renderMap();
+  };
+}
+function renderReport(){
+  app.innerHTML = `<div class="wrap"><div class="card">${reportHTML(S)}
+    <div class="actions"><button class="btn ghost" id="pr">Print / save as PDF</button></div></div></div>`;
+  document.getElementById('pr').onclick = () => printReports([S]);
+  save();
+}
+function printReports(list){
+  const p = document.getElementById('print');
+  p.innerHTML = list.map((st, i) => `<div class="card ${i < list.length - 1 ? 'pbreak' : ''}" style="margin:0 0 10px">${reportHTML(st, {teacher: list.length > 1})}</div>`).join('');
+  document.body.classList.add('printing');
+  setTimeout(() => { window.print(); setTimeout(() => document.body.classList.remove('printing'), 500); }, 300);
+}
+
+/* =================================================================
+   TEACHER
+   ================================================================= */
+let T = {players: {}, tab: 'live', filter: 'all', cls: 'all', open: null, pin: null, host: false};
+async function teacherBoot(viewPin){
+  app.innerHTML = `<div class="wrap"><div class="card"><h2>Opening the teacher dashboard…</h2></div></div>`;
+  try { await fbStart('ge-teacher'); }
+  catch (e) { app.innerHTML = `<div class="wrap"><div class="card"><h2>Can't connect</h2><p class="muted">${esc(e.message)}</p><button class="btn" onclick="location.reload()">Try again</button></div></div>`; return; }
+  if (viewPin) { T.pin = viewPin; const h = (await FB.db.ref(roomPath(viewPin) + '/host').once('value')).val(); T.host = h === FB.uid; return listen(); }
+  let p = LS.get('ge-pin');
+  if (p) { const h = (await FB.db.ref(roomPath(p) + '/host').once('value')).val(); if (h && h !== FB.uid) p = null; }
+  if (!p) return renderStartSession();
+  T.pin = p; T.host = true; listen();
+}
+function renderStartSession(){
+  app.innerHTML = `<div class="wrap"><div class="card"><div class="hero"><div class="idle">${dragonSVG(5, 'pink')}</div><div>
+    <span class="chip">Teacher</span><h1 class="title-big" style="margin:8px 0">Grammar Evolution · Live session</h1>
+    <p style="font-weight:600;line-height:1.5">Start a session, share the link or QR code with your students, and watch their progress live. Each lesson can have its own session.</p>
+    <label class="field"><span>Session name (optional)</span><input id="tt" placeholder="e.g. A2 — Units 3 & 4 revision"></label>
+    <button class="btn" id="st">Start a live session</button></div></div></div></div>`;
+  document.getElementById('st').onclick = async () => {
+    const b = document.getElementById('st'); b.disabled = true;
+    for (let tries = 0; tries < 5; tries++) {
+      const p = String(100000 + Math.floor(Math.random() * 900000));
+      try { await FB.db.ref(roomPath(p) + '/host').set(FB.uid); }
+      catch (e) { continue; }
+      await FB.db.ref(roomPath(p) + '/meta').set({title: document.getElementById('tt').value.trim() || 'Units 3 & 4 revision', created: FB.TS, game: 'grammar-evolution'});
+      LS.set('ge-pin', p); T.pin = p; T.host = true; return listen();
+    }
+    b.disabled = false; toast('Could not create a session. Try again.');
+  };
+}
+let tRenderT = null;
+function listen(){
+  FB.db.ref(roomPath(T.pin) + '/meta').once('value').then(s => { T.meta = s.val() || {}; scheduleT(); });
+  FB.db.ref(roomPath(T.pin) + '/players').on('value', s => { T.players = s.val() || {}; scheduleT(); });
+  setInterval(scheduleT, 15000);
+  renderT();
+}
+function scheduleT(){ clearTimeout(tRenderT); tRenderT = setTimeout(renderT, 250); }
+function joinUrl(){ return location.origin + location.pathname + '#j=' + T.pin; }
+function statusOf(p){
+  if (p.done) return {k: 'done', t: 'Completed', c: '#34B386'};
+  const idle = FB.now() - (p.seen || 0) > 120000;
+  const att = Object.keys(p.res || {}).length;
+  if (idle) return {k: 'idle', t: 'Idle', c: '#B9AFC6'};
+  if (!att) return {k: 'started', t: 'Started', c: '#F4B73E'};
+  return {k: 'playing', t: 'Playing', c: '#4C96D2'};
+}
+function flagsOf(p, A){
+  const f = [];
+  const st = statusOf(p);
+  if (A.attempted >= 6 && A.acc >= 80 && (p.sec || 0) / A.attempted <= 50) f.push('fast');
+  if (A.attempted >= 4 && A.acc < 50) f.push('struggling');
+  if (A.repeated.length) f.push('repeated');
+  if (f.includes('struggling') || A.repeated.length >= 2 || (st.k === 'idle' && !p.done && A.attempted > 0)) f.push('support');
+  if (p.done) f.push('completed');
+  return f;
+}
+const FLAG_LBL = {fast: ['🚀 Fast & accurate', 'mint'], struggling: ['😟 Struggling', 'red'], repeated: ['🔁 Repeated mistakes', 'gold'], support: ['🙋 Needs support', 'red'], completed: ['🏁 Completed', 'blue']};
+function rowsData(){
+  return Object.entries(T.players).filter(([, p]) => p && p.name).map(([id, p]) => { const A = analyze(p); return {id, p, A, st: statusOf(p), f: flagsOf(p, A)}; })
+    .sort((a, b) => (a.p.cls || '').localeCompare(b.p.cls || '') || a.p.name.localeCompare(b.p.name));
+}
+function renderT(){
+  const rows = rowsData(), url = joinUrl();
+  const vis = rows.filter(r => (T.cls === 'all' || r.p.cls === T.cls) && (T.filter === 'all' || r.f.includes(T.filter)));
+  const cnt = k => rows.filter(r => k === 'playing' ? r.st.k === 'playing' || r.st.k === 'started' : r.f.includes(k)).length;
+  const scrollY = window.scrollY;
+  app.innerHTML = `<div class="wrap wide">
+    <div class="card"><div class="t-head">
+      <div style="flex:1;min-width:260px"><span class="chip">Teacher dashboard ${T.host ? '' : '· view only'}</span>
+        <h1 class="title-big" style="margin:6px 0 2px">Grammar Evolution</h1><p class="muted" style="margin:0;font-weight:800">${esc((T.meta || {}).title || 'Units 3 & 4 revision')} · updates live</p></div>
+      <div class="join"><div class="qr" id="qr"></div><div><div class="muted" style="font-weight:800;font-size:12px">PIN</div><div class="pin">${T.pin}</div>
+        <div class="link" id="lnk">${esc(url)}</div>
+        <div class="muted" style="font-weight:700;font-size:12px;margin-top:6px">Dashboard on another device: <span style="word-break:break-all">${esc(location.origin + location.pathname + '#teacher=' + T.pin)}</span></div>
+        <div class="row" style="margin-top:8px"><button class="btn sm" id="cp">Copy student link</button>${T.host ? '<button class="btn sm ghost" id="ns">New session</button>' : ''}</div></div></div>
+    </div></div>
+    <div class="counters" style="margin-top:14px">
+      <div class="stat"><b>${rows.length}</b><small>Joined</small></div>
+      <div class="stat"><b style="color:var(--blue)">${cnt('playing')}</b><small>Playing now</small></div>
+      <div class="stat"><b style="color:var(--mint)">${cnt('completed')}</b><small>Completed</small></div>
+      <div class="stat"><b style="color:var(--red)">${cnt('support')}</b><small>Need support</small></div>
+      <div class="stat"><b style="color:#9A6B00">${cnt('fast')}</b><small>Fast & accurate</small></div>
+    </div>
+    <div class="tabs">${[['live', '👩‍🎓 Students'], ['class', '📊 Class overview'], ['reports', '📜 Reports & export']].map(([k, t]) => `<button class="tab ${T.tab === k ? 'on' : ''}" data-tab="${k}">${t}</button>`).join('')}</div>
+    <div id="tbody"></div></div>`;
+  try { if (window.QRCode) new QRCode(document.getElementById('qr'), {text: url, width: 112, height: 112, colorDark: '#2B2440'}); } catch(e){}
+  document.getElementById('cp').onclick = () => { navigator.clipboard && navigator.clipboard.writeText(url).then(() => toast('Link copied')); };
+  const ns = document.getElementById('ns'); if (ns) ns.onclick = () => { if (confirm('Start a new session? This one stays saved, but students will need the new link.')) { LS.del('ge-pin'); location.reload(); } };
+  app.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { T.tab = b.dataset.tab; renderT(); });
+  const tb = document.getElementById('tbody');
+  if (T.tab === 'live') tb.innerHTML = liveTab(rows, vis);
+  else if (T.tab === 'class') tb.innerHTML = classTab(rows);
+  else tb.innerHTML = reportsTab(rows);
+  tb.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { T.filter = b.dataset.f; renderT(); });
+  tb.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { T.cls = b.dataset.c; renderT(); });
+  tb.querySelectorAll('[data-open]').forEach(b => b.onclick = () => { T.open = b.dataset.open; renderT(); });
+  const ex = document.getElementById('csv'); if (ex) ex.onclick = () => exportCSV(rows);
+  const pa = document.getElementById('pall'); if (pa) pa.onclick = () => printReports(rows.filter(r => T.cls === 'all' || r.p.cls === T.cls).map(r => r.p));
+  if (T.open && T.players[T.open]) {
+    const p = T.players[T.open];
+    const ov = document.createElement('div'); ov.className = 'overlay'; ov.id = 'tmodal';
+    ov.innerHTML = `<div class="modal"><button class="x" id="cx">×</button>${reportHTML(p, {teacher: true})}${answersTable(p)}<div class="actions"><button class="btn ghost" id="p1">Print this report</button></div></div>`;
+    const old = document.getElementById('tmodal'); if (old) old.remove();
+    document.body.appendChild(ov);
+    ov.onclick = e => { if (e.target === ov) { T.open = null; ov.remove(); } };
+    ov.querySelector('#cx').onclick = () => { T.open = null; ov.remove(); };
+    ov.querySelector('#p1').onclick = () => printReports([p]);
+  } else { const old = document.getElementById('tmodal'); if (old) old.remove(); }
+  window.scrollTo(0, scrollY);
+}
+function liveTab(rows, vis){
+  const chip = (k, t) => `<button class="fchip ${T.filter === k ? 'on' : ''}" data-f="${k}">${t} <b>${k === 'all' ? rows.length : rows.filter(r => r.f.includes(k)).length}</b></button>`;
+  return `<div class="filters">${chip('all', 'All')}${Object.keys(FLAG_LBL).map(k => chip(k, FLAG_LBL[k][0])).join('')}</div>
+    <div class="filters">${['all'].concat(CLASSES).map(c => `<button class="fchip ${T.cls === c ? 'on' : ''}" data-c="${c}">${c === 'all' ? 'All classes' : c}</button>`).join('')}</div>
+    ${!rows.length ? `<div class="card" style="text-align:center"><p style="font-weight:800">Waiting for students to join…</p><p class="muted">Share the link or QR code above. Students appear here as soon as they hatch their dragon.</p></div>` :
+    `<div class="tscroll"><table class="tbl"><thead><tr><th>Student</th><th>Status</th><th>Level</th><th>Dragon</th><th>Done</th><th>✓ / ✗</th><th>Score</th><th>Progress</th><th>Time</th><th>Weak topics</th></tr></thead><tbody>
+    ${vis.map(r => { const p = r.p, A = r.A, prog = p.done ? 100 : pct(A.attempted, QUESTIONS.length);
+      return `<tr class="click" data-open="${esc(r.id)}">
+        <td><b>${esc(p.name)}</b><br><span class="muted" style="font-weight:700">${esc(p.cls)}</span> ${r.f.filter(f => f !== 'completed').map(f => `<span class="chip ${FLAG_LBL[f][1]}" style="font-size:11px;padding:2px 8px">${FLAG_LBL[f][0]}</span>`).join(' ')}</td>
+        <td><span class="sdot" style="background:${r.st.c}"></span>${r.st.t}</td>
+        <td>${p.done ? '5/5 🏁' : 'L' + (p.lv || 1) + (p.phase === 'pu' || p.phase === 'puIntro' ? ' ⚡' : '')}</td>
+        <td><span class="mini-dg">${dragonSVG(p.stage || 0, p.color || 'pink')}</span> <small>${STAGES[p.stage || 0]}</small></td>
+        <td>${A.attempted}/${QUESTIONS.length}</td>
+        <td><b style="color:var(--mint)">${A.correct}</b> / <b style="color:var(--red)">${A.wrong}</b></td>
+        <td><b>${A.score}</b></td>
+        <td style="min-width:110px"><div class="bar blue"><i style="width:${prog}%"></i></div><small class="muted" style="font-weight:800">${prog}%</small></td>
+        <td>${fmtTime(p.sec)}</td>
+        <td style="max-width:240px">${A.weak.slice(0, 3).map(t => `<span class="chip red" style="font-size:11px;padding:2px 8px;margin:1px">${esc(t.name)}</span>`).join(' ') || '<span class="muted">—</span>'}</td></tr>`; }).join('')}
+    </tbody></table></div><p class="muted" style="font-weight:700;font-size:13px">Tap a student to see her full report. Students only ever see their own results.</p>`}`;
+}
+function classAgg(rows){
+  const agg = {topic: {}, dim: {}, unit: {}, lesson: {}}, q = {};
+  rows.forEach(r => {
+    ['topic', 'dim', 'unit', 'lesson'].forEach(k => { for (const x in r.A[k]) { agg[k][x] = agg[k][x] || [0, 0]; agg[k][x][0] += r.A[k][x][0]; agg[k][x][1] += r.A[k][x][1]; } });
+    for (const id in (r.p.res || {})) { const x = r.p.res[id]; q[id] = q[id] || {n: 0, wrong: 0, ans: {}, mis: {}}; q[id].n++; if (x.r < 1) { q[id].wrong++; if (x.a1) q[id].ans[x.a1] = (q[id].ans[x.a1] || 0) + 1; if (x.m) q[id].mis[x.m] = (q[id].mis[x.m] || 0) + 1; } }
+  });
+  return {agg, q};
+}
+function classTab(rows){
+  if (!rows.length) return `<div class="card"><p class="muted" style="font-weight:800">No data yet.</p></div>`;
+  const {agg, q} = classAgg(rows), g = (o, k) => o[k] || [0, 0];
+  const topics = Object.keys(agg.topic).map(k => ({k, ok: agg.topic[k][0], n: agg.topic[k][1], p: pct(...agg.topic[k])})).sort((a, b) => a.p - b.p);
+  const hard = Object.keys(q).map(id => ({id, ...q[id], p: pct(q[id].wrong, q[id].n)})).filter(x => x.wrong).sort((a, b) => b.p - a.p || b.wrong - a.wrong).slice(0, 6);
+  const misAll = {}; Object.values(q).forEach(x => { for (const m in x.mis) misAll[m] = (misAll[m] || 0) + x.mis[m]; });
+  const misTop = Object.entries(misAll).sort((a, b) => b[1] - a[1]).slice(0, 8);
+  return `<div class="two">
+    <div class="card"><h3 class="fred" style="color:#6A3E8E">Class accuracy (first try)</h3>
+      ${barRow('Unit 3', ...g(agg.unit, 3), 'blue')}${barRow('Unit 4', ...g(agg.unit, 4), 'blue')}
+      ${barRow('Grammar lessons', ...g(agg.lesson, 'G'))}${barRow('Form, Meaning & Function', ...g(agg.lesson, 'FMF'))}
+      ${Object.keys(DIMS).map(d => barRow(DIMS[d], ...g(agg.dim, d))).join('')}</div>
+    <div class="card"><h3 class="fred" style="color:#6A3E8E">Common misconceptions</h3>
+      ${misTop.length ? `<ul class="list">${misTop.map(([m, n]) => `<li>${esc(m)} <span class="chip gray">${n} student answer${n > 1 ? 's' : ''}</span></li>`).join('')}</ul>` : '<p class="muted">None yet.</p>'}</div></div>
+    <div class="card" style="margin-top:14px"><h3 class="fred" style="color:#6A3E8E">Grammar topics — hardest first (re-teach the red ones)</h3>
+      ${topics.map(t => barRow(TOPICS[t.k].name, t.ok, t.n, null, `Unit ${TOPICS[t.k].u} · ${TOPICS[t.k].l === 'G' ? 'Grammar' : 'Form, Meaning & Function'}`)).join('')}</div>
+    <div class="card" style="margin-top:14px"><h3 class="fred" style="color:#6A3E8E">Most challenging questions</h3>
+      ${hard.length ? hard.map(x => { const Q = QMAP[x.id], top = Object.entries(x.ans).sort((a, b) => b[1] - a[1])[0];
+        return `<div class="qrow"><div><span class="chip blue">L${Q.lv} · Unit ${TOPICS[Q.topic].u} · ${DIMS[Q.dim]}</span><div style="font-weight:800;margin:6px 0 2px">${esc(Q.prompt)}${Q.sentence ? ' — ' + esc(Q.sentence) : ''}</div>
+          <div class="muted" style="font-weight:700;font-size:13px">Correct: ${esc(answerText(Q))}${top ? ` · Most common wrong answer: <b style="color:var(--red)">${esc(top[0])}</b> (${top[1]})` : ''}</div></div>
+          <div><div class="bar red"><i style="width:${x.p}%"></i></div><small class="muted" style="font-weight:800">${x.wrong}/${x.n} wrong on 1st try</small></div></div>`; }).join('') : '<p class="muted">No wrong answers yet.</p>'}</div>`;
+}
+function reportsTab(rows){
+  return `<div class="card"><div class="row"><div style="flex:1"><h3 class="fred" style="color:#6A3E8E">Individual reports</h3><p class="muted" style="margin:4px 0 0;font-weight:700">Reports are generated automatically and update live. Print them or save as PDF.</p></div>
+    <button class="btn sm blue" id="csv">⬇ Export class results (CSV)</button><button class="btn sm" id="pall">🖨 Print all reports${T.cls !== 'all' ? ' (' + T.cls + ')' : ''}</button></div>
+    <div class="filters" style="margin-top:12px">${['all'].concat(CLASSES).map(c => `<button class="fchip ${T.cls === c ? 'on' : ''}" data-c="${c}">${c === 'all' ? 'All classes' : c}</button>`).join('')}</div>
+    ${rows.filter(r => T.cls === 'all' || r.p.cls === T.cls).map(r => `<div class="qrow" style="grid-template-columns:1fr auto"><div><b>${esc(r.p.name)}</b> <span class="muted" style="font-weight:700">· ${esc(r.p.cls)} · ${r.st.t} · ${r.A.correct}/${r.A.attempted} correct · score ${r.A.score}</span></div><button class="btn sm ghost" data-open="${esc(r.id)}">View report</button></div>`).join('') || '<p class="muted">No students yet.</p>'}</div>`;
+}
+function answersTable(p){
+  return `<div class="sec"><h3>Answers</h3>${QUESTIONS.filter(q => p.res && p.res[q.id]).map(q => { const r = p.res[q.id];
+    return `<div class="qrow" style="grid-template-columns:70px 1fr 110px"><b>${q.id}</b><div style="font-weight:700;font-size:14px">${esc(q.prompt)}${q.sentence ? ' — ' + esc(q.sentence) : ''}${r.r < 1 ? `<br><span style="color:var(--red)">1st: ${esc(r.a1)}</span>${r.a2 ? ` · 2nd: ${esc(r.a2)}` : ''}` : ''}</div>
+      <span class="chip ${r.r === 1 ? 'mint' : r.r === 0.5 ? 'gold' : 'red'}">${r.r === 1 ? '✓ 1st try' : r.r === 0.5 ? '✓ 2nd try' : '✗'}</span></div>`; }).join('') || '<p class="muted">No answers yet.</p>'}</div>`;
+}
+function exportCSV(rows){
+  const head = ['Name', 'Class', 'Status', 'Level', 'Dragon stage', 'Questions answered', 'Correct (1st try)', 'Incorrect (1st try)', 'Corrected after hint', 'Score', 'Percentage', 'Time (min)', 'Unit 3 %', 'Unit 4 %', 'Grammar %', 'FMF %', 'Form %', 'Meaning %', 'Function %', 'Strengths', 'Areas for improvement'];
+  const g = (o, k) => o[k] ? pct(...o[k]) : '';
+  const lines = [head].concat(rows.map(r => { const p = r.p, A = r.A; return [p.name, p.cls, r.st.t, p.done ? 'All done' : 'L' + (p.lv || 1), STAGES[p.stage || 0], A.attempted, A.correct, A.wrong, A.second, A.score, achieved(A), ((p.sec || 0) / 60).toFixed(1), g(A.unit, 3), g(A.unit, 4), g(A.lesson, 'G'), g(A.lesson, 'FMF'), g(A.dim, 'form'), g(A.dim, 'meaning'), g(A.dim, 'function'), A.strengths.map(t => t.name).join('; '), A.weak.map(t => t.name).join('; ')]; }));
+  const csv = '﻿' + lines.map(l => l.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(',')).join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type: 'text/csv;charset=utf-8'}));
+  a.download = 'Grammar Evolution results ' + T.pin + '.csv'; document.body.appendChild(a); a.click(); setTimeout(() => a.remove(), 500);
+}
+
+/* =================================================================
+   LANDING + ROUTER
+   ================================================================= */
+function renderLanding(){
+  app.innerHTML = `<div class="wrap"><div class="card"><div class="hero"><div class="idle">${dragonSVG(2, 'pink')}</div><div>
+    <span class="chip">Mega Goal 1 · Units 3 & 4</span><h1 class="title-big" style="margin:8px 0">Grammar Evolution</h1>
+    <p style="font-weight:600;line-height:1.5">A grammar revision adventure. Answer questions, learn from your mistakes, and evolve your dragon from a baby to a legend!</p>
+    <label class="field"><span>Enter the class PIN</span><input id="pn" inputmode="numeric" maxlength="6" placeholder="6-digit PIN"></label>
+    <div class="row"><button class="btn" id="jn">Join my class</button><button class="btn ghost" id="pr">Practice on my own</button></div>
+  </div></div></div><p style="text-align:center;margin-top:18px"><a href="#teacher" class="muted" style="font-weight:800">Teacher dashboard</a></p></div>`;
+  document.getElementById('jn').onclick = () => { const v = document.getElementById('pn').value.trim(); if (/^\d{6}$/.test(v)) location.hash = 'j=' + v; else toast('Type the 6-digit PIN'); };
+  document.getElementById('pr').onclick = () => { location.hash = 'practice'; };
+}
+function boot(){
+  const h = location.hash.replace(/^#/, '');
+  if (/^teacher/.test(h)) { const m = h.match(/^teacher=(\d{6})/); return teacherBoot(m ? m[1] : null); }
+  const j = h.match(/^j=(\d{6})/); if (j) return studentBoot(j[1]);
+  if (h === 'practice') return studentBoot(null);
+  renderLanding();
+}
+window.addEventListener('hashchange', () => location.reload());
+boot();
+
+</script>
+</body></html>
