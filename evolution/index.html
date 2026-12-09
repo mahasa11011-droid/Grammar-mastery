@@ -571,6 +571,7 @@ const FB_CFG = {apiKey:'AIzaSyDDJM6DstXPXQJEoUqYOtYcglny44hkpqE', authDomain:'gr
 const FB_V = '10.12.2';
 const CLASSES = ['A1', 'A2', 'A3'];
 const app = document.getElementById('app');
+new MutationObserver(() => { if (typeof paintLive === 'function' && document.getElementById('live') && !document.getElementById('live').textContent) paintLive(); }).observe(app, {childList: true});
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS = {
   get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } },
@@ -745,6 +746,14 @@ function confetti(n){
    ================================================================= */
 let S = null, pin = null, solo = false, saveT = null, cloudRef = null;
 const lsKey = () => 'ge-s-' + (solo ? 'solo' : pin);
+let liveOK = null, liveErr = '';
+function setLive(ok, e){ liveOK = ok; liveErr = ok ? '' : ((e && (e.code || e.message)) || 'unknown error'); paintLive(); }
+function paintLive(){
+  const el = document.getElementById('live'); if (!el) return;
+  if (solo) { el.className = 'chip gray'; el.textContent = 'Practice mode · not shared'; return; }
+  if (liveOK === false) { el.className = 'chip red'; el.textContent = '⚠ Not reaching your teacher: ' + liveErr; return; }
+  el.className = 'chip mint'; el.textContent = '● Live · PIN ' + pin;
+}
 function save(){
   LS.set(lsKey(), S);
   if (solo || !cloudRef) return;
@@ -754,7 +763,7 @@ function save(){
     const data = {name: S.name, cls: S.cls, color: S.color, dname: S.dname, stage: S.stage, lv: S.lv, qi: S.qi, phase: S.phase, done: !!S.done,
       res: S.res, pu: S.pu, lvDone: S.lvDone, sec: S.sec | 0, joined: S.joined, seen: FB.TS, score: A.score};
     const clean = JSON.parse(JSON.stringify(data)); clean.seen = FB.TS;
-    cloudRef.set(clean).catch(() => {});
+    cloudRef.set(clean).then(() => setLive(true)).catch(e => setLive(false, e));
   }, 350);
 }
 function newState(name, cls, color, dname){
@@ -818,8 +827,14 @@ function renderJoin(){
   const chk = () => go.disabled = !(nm.value.trim().length >= 2 && cl.value && dn.value.trim());
   [nm, cl, dn].forEach(el => el.addEventListener('input', chk)); cl.addEventListener('change', chk);
   app.querySelectorAll('.sw').forEach(b => b.onclick = () => { color = b.dataset.c; app.querySelectorAll('.sw').forEach(x => x.classList.toggle('on', x === b)); document.getElementById('jdg').innerHTML = dragonSVG(0, color); });
-  go.onclick = () => {
+  go.onclick = async () => {
     S = newState(nm.value.trim().replace(/\s+/g, ' '), cl.value, color, dn.value.trim());
+    if (!solo && cloudRef) {
+      go.disabled = true; go.textContent = 'Joining…';
+      try { const A = analyze(S); await cloudRef.set({name: S.name, cls: S.cls, color: S.color, dname: S.dname, stage: 0, lv: 1, qi: 0, phase: 'map', done: false, sec: 0, joined: S.joined, seen: FB.TS, score: 0}); setLive(true); }
+      catch (e) { setLive(false, e); go.disabled = false; go.textContent = 'Hatch my dragon 🥚';
+        toast('Could not join the class: ' + ((e && (e.code || e.message)) || 'error')); return; }
+    }
     save(); route();
   };
 }
@@ -841,7 +856,7 @@ function topbar(extra){
     <div><div class="fred" style="font-size:17px">${esc(S.dname)}</div><div class="muted" style="font-weight:800;font-size:12px">${STAGES[S.stage]} · ${esc(S.name)}</div></div>
     <div class="spacer"></div>${extra || ''}
     <span class="pill">⭐ ${A.score}</span><span class="pill">⏱ <span id="tmr">${fmtTime(S.sec)}</span></span>
-    <span class="chip red" id="net" hidden>offline – saving on this device</span>
+    <span class="chip red" id="net" hidden>offline – saving on this device</span><span id="live"></span>
   </div>`;
 }
 
@@ -1140,7 +1155,8 @@ function renderStartSession(){
 let tRenderT = null;
 function listen(){
   FB.db.ref(roomPath(T.pin) + '/meta').once('value').then(s => { T.meta = s.val() || {}; scheduleT(); });
-  FB.db.ref(roomPath(T.pin) + '/players').on('value', s => { T.players = s.val() || {}; scheduleT(); });
+  FB.db.ref(roomPath(T.pin) + '/players').on('value', s => { T.players = s.val() || {}; T.last = Date.now(); T.err = ''; scheduleT(); },
+    e => { T.err = (e && (e.code || e.message)) || 'error'; scheduleT(); });
   setInterval(scheduleT, 15000);
   renderT();
 }
@@ -1177,7 +1193,8 @@ function renderT(){
   app.innerHTML = `<div class="wrap wide">
     <div class="card"><div class="t-head">
       <div style="flex:1;min-width:260px"><span class="chip">Teacher dashboard ${T.host ? '' : '· view only'}</span>
-        <h1 class="title-big" style="margin:6px 0 2px">Grammar Evolution</h1><p class="muted" style="margin:0;font-weight:800">${esc((T.meta || {}).title || 'Units 3 & 4 revision')} · updates live</p></div>
+        <h1 class="title-big" style="margin:6px 0 2px">Grammar Evolution</h1><p class="muted" style="margin:0;font-weight:800">${esc((T.meta || {}).title || 'Units 3 & 4 revision')} · updates live</p>
+        ${T.err ? `<p class="chip red" style="margin-top:8px">⚠ Can't read student data: ${esc(T.err)}</p>` : `<p class="chip mint" style="margin-top:8px">● Connected${T.last ? ' · last update ' + new Date(T.last).toLocaleTimeString() : ''}</p>`}</div>
       <div class="join"><div class="qr" id="qr"></div><div><div class="muted" style="font-weight:800;font-size:12px">PIN</div><div class="pin">${T.pin}</div>
         <div class="link" id="lnk">${esc(url)}</div>
         <div class="muted" style="font-weight:700;font-size:12px;margin-top:6px">Dashboard on another device: <span style="word-break:break-all">${esc(location.origin + location.pathname + '#teacher=' + T.pin)}</span></div>
@@ -1295,7 +1312,7 @@ function renderLanding(){
     <span class="chip">Mega Goal 1 · Units 3 & 4</span><h1 class="title-big" style="margin:8px 0">Grammar Evolution</h1>
     <p style="font-weight:600;line-height:1.5">A grammar revision adventure. Answer questions, learn from your mistakes, and evolve your dragon from a baby to a legend!</p>
     <label class="field"><span>Enter the class PIN</span><input id="pn" inputmode="numeric" maxlength="6" placeholder="6-digit PIN"></label>
-    <div class="row"><button class="btn" id="jn">Join my class</button><button class="btn ghost" id="pr">Practice on my own</button></div>
+    <div class="row"><button class="btn" id="jn">Join my class</button><button class="btn ghost" id="pr">Practice alone (teacher can't see)</button></div>
   </div></div></div><p style="text-align:center;margin-top:18px"><a href="#teacher" class="muted" style="font-weight:800">Teacher dashboard</a></p></div>`;
   document.getElementById('jn').onclick = () => { const v = document.getElementById('pn').value.trim(); if (/^\d{6}$/.test(v)) location.hash = 'j=' + v; else toast('Type the 6-digit PIN'); };
   document.getElementById('pr').onclick = () => { location.hash = 'practice'; };
